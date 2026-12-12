@@ -1,0 +1,47 @@
+"""Tests for independent work-item request contracts."""
+
+import pytest
+from pydantic import ValidationError
+
+from app.models.work_item import (
+    WorkItemAssociation,
+    WorkItemCreate,
+)
+
+
+def test_create_opportunity_inspection_contract():
+    payload = WorkItemCreate(
+        kind="opportunity_inspection",
+        source_url="https://example.com/jobs/123",
+    )
+
+    assert payload.kind == "opportunity_inspection"
+    assert str(payload.source_url).startswith("https://example.com/")
+
+
+def test_create_screening_question_contract():
+    payload = WorkItemCreate(
+        kind="screening_question",
+        input_text="Describe a project you have worked on.",
+    )
+
+    assert payload.input_text.startswith("Describe a project")
+
+
+def test_create_correspondence_contract():
+    payload = WorkItemCreate(
+        kind="correspondence",
+        context={"subject": "Interview follow-up"},
+    )
+
+    assert payload.context["subject"] == "Interview follow-up"
+
+
+def test_invalid_work_item_kind_is_rejected():
+    with pytest.raises(ValidationError):
+        WorkItemCreate(kind="unsupported_kind")
+
+
+def test_association_requires_application_id():
+    with pytest.raises(ValidationError):
+        WorkItemAssociation(application_id="")

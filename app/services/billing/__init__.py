@@ -1,0 +1,1 @@
+"""Vardinal billing domain."""

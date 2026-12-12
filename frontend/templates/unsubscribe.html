@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#08080A"><title>Unsubscribe · Vardinal</title><link rel="icon" type="image/svg+xml" href="/static/assets/brand/svg/vardinal-emblem-white.svg"><link rel="preload" href="/static/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/css/vardinal/system.css"><link rel="stylesheet" href="/static/css/pages/public.css"></head>
+<body><header class="pub-head"><a class="pub-brand" href="/"><img src="/static/assets/brand/svg/vardinal-emblem-white.svg" alt="" width="28" height="28"><b>VARDINAL</b></a></header>
+<main class="state-page"><div id="box"><img src="/static/assets/brand/svg/vardinal-emblem-white.svg" alt=""><h1>Unsubscribe from Vardinal emails?</h1><p>You’ll stop receiving alert and summary emails. Your account and data are not affected, and you can turn alerts back on any time in Settings.</p><div class="cluster" style="justify-content:center"><button class="btn primary lg" id="go" type="button">Unsubscribe me</button><a class="btn lg" href="/settings#notifications">Manage alerts instead</a></div></div></main>
+<script type="module">
+const box=document.getElementById('box');const token=new URLSearchParams(location.search).get('token');
+const done=(h,p)=>{box.innerHTML=`<img src="/static/assets/brand/svg/vardinal-emblem-white.svg" alt=""><h1>${h}</h1><p>${p}</p><a class="btn" href="/settings#notifications">Manage alerts</a>`};
+if(!token){done('This link is incomplete.','Open the unsubscribe link from your email again, or manage alerts in Settings.');document.getElementById('go')?.remove()}
+document.getElementById('go')?.addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Working…';
+  try{const r=await fetch('/api/notifications/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});if(!r.ok)throw 0;done('You’re unsubscribed.','You won’t receive more alert emails from Vardinal.')}
+  catch{b.disabled=false;b.textContent='Unsubscribe me';box.querySelector('p').textContent='We couldn’t complete that. Please try again, or turn alerts off in Settings.'}});
+</script></body></html>

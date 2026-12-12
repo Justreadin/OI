@@ -1,0 +1,34 @@
+/* Onboarding: three quick questions, one focused card. No sidebar, no noise. */
+body{min-height:100vh;background:var(--canvas)}
+.ob{position:relative;display:flex;flex-direction:column;min-height:100vh;overflow:hidden}
+.ob::before{content:'';position:absolute;right:-12vw;bottom:-18vw;width:min(70vw,760px);aspect-ratio:1;background:url('/static/assets/brand/svg/vardinal-emblem-white.svg') center/contain no-repeat;opacity:.05;pointer-events:none}
+.ob-top{position:relative;display:flex;align-items:center;justify-content:space-between;padding:22px var(--gutter)}
+.ob-brand{display:flex;align-items:center;gap:12px}
+.ob-brand b{font:600 13px/1 var(--font-ui);letter-spacing:.24em}
+.ob-progress{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(560px,calc(100% - var(--gutter)*2));margin:0 auto}
+.ob-progress i{height:3px;border-radius:2px;background:var(--line-2);transition:background .35s var(--ease)}
+.ob-progress i.on{background:var(--porcelain)}
+.ob-stage{position:relative;flex:1;display:grid;place-items:center;padding:clamp(24px,5vw,56px) var(--gutter)}
+.ob-card{width:min(600px,100%);display:grid;gap:20px;animation:settle .5s var(--ease) both}
+.ob-kicker{font-size:var(--fs-sm);color:var(--text-3);letter-spacing:.04em}
+.ob-card h1{font:400 clamp(2.2rem,5vw,3.4rem)/1.06 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
+.ob-sub{max-width:52ch;color:var(--text-2);line-height:1.65;margin-top:-6px}
+.ob-chips{gap:9px}
+.ob-chips .chip{min-height:40px;padding:0 17px;font-size:var(--fs-base)}
+.ob-add{display:flex;gap:8px;max-width:400px}
+.ob-add input{flex:1;min-width:0;min-height:42px;padding:0 14px;background:var(--obsidian);border:1px solid var(--line-2);border-radius:var(--r-md);color:var(--text);font-size:var(--fs-base)}
+.ob-add input:focus{outline:none;border-color:var(--silver);box-shadow:0 0 0 3px rgba(201,201,199,.14)}
+.ob-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.ob-foot{position:relative;padding:20px var(--gutter) 28px;text-align:center;font-size:var(--fs-sm);color:var(--text-3)}
+.ob-err{font-size:var(--fs-sm);color:var(--warn)}
+.drop{position:relative;display:grid;justify-items:center;gap:6px;padding:44px 24px;border:1.5px dashed var(--line-3);border-radius:var(--r-lg);background:var(--surface);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--silver);background:var(--surface-2)}
+.drop.has{border-style:solid;border-color:var(--good)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop-ico{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line-2);border-radius:var(--r-md);color:var(--text-2);margin-bottom:6px}
+.drop b{font-weight:600}.drop small{color:var(--text-3);font-size:var(--fs-sm)}
+.done{justify-items:center;text-align:center}
+.done .ob-sub{margin-top:0}
+.done-ico{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--porcelain);color:var(--obsidian)}
+.done-ico .i{width:28px;height:28px;stroke-width:2}
+@media(max-width:560px){.ob-nav{flex-direction:column-reverse;align-items:stretch}.ob-nav .cluster{justify-content:space-between}.ob-nav .btn.lg{flex:1}}

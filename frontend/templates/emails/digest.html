@@ -1,0 +1,13 @@
+{% extends "emails/_base.html" %}
+{% block title %}Your Vardinal summary{% endblock %}
+{% block body %}
+<h1 style="margin:0 0 6px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;line-height:1.1">{{ greeting }}{% if first_name %}, {{ first_name }}{% endif %}.</h1>
+<p style="margin:0 0 22px;font-size:15px;line-height:1.7;color:#33332F">{{ summary_line }}</p>
+{% if actions %}<h2 style="margin:0 0 8px;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:#4A4A48">Needs you</h2>
+{% for a in actions %}<p style="margin:0 0 12px;font-size:15px;line-height:1.6"><a href="{{ a.url }}" style="color:#151517;font-weight:600">{{ a.title }}</a><br><span style="color:#4A4A48;font-size:13px">{{ a.description }}</span></p>{% endfor %}{% endif %}
+{% if deadlines %}<h2 style="margin:22px 0 8px;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:#4A4A48">Coming up</h2>
+{% for d in deadlines %}<p style="margin:0 0 8px;font-size:15px"><b>{{ d.date }}</b> · {{ d.title }}{% if d.employer %} <span style="color:#4A4A48">({{ d.employer }})</span>{% endif %}</p>{% endfor %}{% endif %}
+{% if new_roles %}<h2 style="margin:22px 0 8px;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:#4A4A48">New roles worth a look</h2>
+{% for r in new_roles %}<p style="margin:0 0 10px;font-size:15px"><a href="{{ r.url }}" style="color:#151517;font-weight:600">{{ r.title }}</a><br><span style="color:#4A4A48;font-size:13px">{{ r.company }}{% if r.location %} · {{ r.location }}{% endif %}</span></p>{% endfor %}{% endif %}
+<a href="{{ briefing_url }}" style="display:inline-block;margin-top:14px;background:#151517;color:#F5F5F2;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:9px">Open your Briefing</a>
+{% endblock %}

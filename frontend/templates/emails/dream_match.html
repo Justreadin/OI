@@ -1,0 +1,10 @@
+{% extends "emails/_base.html" %}
+{% block title %}New role at {{ company }}{% endblock %}
+{% block body %}
+<p style="margin:0 0 6px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#4A4A48">Dream company</p>
+<h1 style="margin:0 0 14px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;line-height:1.1">{{ company }} posted a role that fits you.</h1>
+<p style="margin:0 0 18px;font-size:15px;line-height:1.7;color:#33332F"><b>{{ title }}</b>{% if location %} · {{ location }}{% endif %}</p>
+{% if matched_keywords %}<p style="margin:0 0 20px;font-size:13px;color:#4A4A48">Matched: {{ matched_keywords|join(', ') }}</p>{% endif %}
+<a href="{{ opportunity_url }}" style="display:inline-block;background:#151517;color:#F5F5F2;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:9px">View the opportunity</a>
+<p style="margin:22px 0 0;font-size:12px;line-height:1.6;color:#4A4A48">Always confirm details on the employer’s own page before you apply.</p>
+{% endblock %}

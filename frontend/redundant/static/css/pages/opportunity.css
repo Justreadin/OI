@@ -1,0 +1,29 @@
+/* Opportunity Detail: an intelligence report. A reading column, and a sticky evaluation rail. */
+.back{margin-bottom:26px}
+.opp-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:clamp(32px,5vw,80px);align-items:start}
+.opp-hero{display:flex;gap:20px;align-items:flex-start;margin-bottom:clamp(24px,3vw,36px)}
+.opp-hero .monogram{width:56px;height:56px;font-size:28px}
+.opp-hero h1{font:400 clamp(2.2rem,4.2vw,3.5rem)/1.04 var(--font-display);letter-spacing:-.012em;text-wrap:balance}
+.opp-sub{margin-top:10px;color:var(--text-2);font-size:var(--fs-md)}
+.opp-read .kv{margin-bottom:clamp(30px,4vw,48px);border-top:1px solid var(--line-2)}
+.prose-block{margin-bottom:32px}
+.prose-block h2{margin-bottom:16px;font:400 var(--fs-xl)/1.15 var(--font-display)}
+.prose{max-width:68ch;color:#D5D5D1;font-size:1.03rem;line-height:1.82;white-space:pre-wrap}
+.opp-rail{position:sticky;top:calc(var(--topbar) + 28px)}
+.rail-card{display:grid;gap:18px;padding:26px;border:1px solid var(--line-2);border-radius:var(--r-lg);background:var(--surface)}
+.rail-card h2{font:400 var(--fs-lg)/1.2 var(--font-display)}
+.kv.tight{grid-template-columns:minmax(80px,.5fr) 1fr;gap:0 16px}
+.kv.tight dt,.kv.tight dd{padding:11px 0}
+.rail-actions{display:grid;gap:10px;padding-top:4px}
+@media(max-width:980px){.opp-detail{grid-template-columns:1fr}.opp-rail{position:static;order:-1}}
+@media(max-width:560px){.opp-hero .monogram{width:44px;height:44px;font-size:22px}}
+
+.check-grid{display:grid;border-top:1px solid var(--line-2)}
+.check-block{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.check-block h3{font-size:var(--fs-base);font-weight:600}
+.check-block p{margin-top:4px;font-size:var(--fs-sm);color:var(--text-3);line-height:1.55}
+.check-block .kv.tight{margin:0}
+@media(max-width:640px){.check-block{grid-template-columns:1fr;gap:10px}}
+.opp-detail>*{min-width:0}
+.opp-hero h1,.opp-sub{overflow-wrap:anywhere}
+.badge.dream-flag{white-space:normal;height:auto;min-height:24px;padding:4px 10px;line-height:1.4;text-align:left}

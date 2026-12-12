@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function owns(uid) { return signedIn() && request.auth.uid == uid; }
+    // Private candidate data is server-mediated. Admin SDK bypasses rules, so
+    // FastAPI must independently enforce UID ownership on every operation.
+    match /users/{uid}/{document=**} {
+      allow read, write: if false;
+    }
+    // Shared opportunity intelligence is readable by authenticated users.
+    // Only trusted backend/Admin SDK may write canonical discovery records.
+    match /opportunities/{id} { allow read: if signedIn(); allow write: if false; }
+    match /employers/{id} { allow read: if signedIn(); allow write: if false; }
+    match /opportunity_sources/{id} { allow read, write: if false; }
+    match /opportunity_verifications/{id} { allow read: if signedIn(); allow write: if false; }
+    match /discovery_runs/{id} { allow read: if signedIn(); allow write: if false; }
+  }
+}

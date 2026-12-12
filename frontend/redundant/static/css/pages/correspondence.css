@@ -1,0 +1,39 @@
+/* Correspondence: a communications desk. A message list and one focused writing pane. */
+.desk{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);border:1px solid var(--line-2);border-radius:var(--r-lg);background:var(--surface);overflow:hidden;min-height:620px}
+.desk-list{display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line);max-height:calc(100vh - var(--topbar) - 150px);min-height:620px}
+.desk-list .tabs{padding:6px 10px 0;flex:none}
+.msg-list{overflow:auto;flex:1}
+.msg{position:relative;overflow:hidden;min-width:0;grid-template-columns:minmax(0,1fr);display:grid;gap:5px;width:100%;padding:16px 18px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);text-align:left;transition:background .15s}
+.msg:hover{background:rgba(245,245,242,.035)}
+.msg.is-open{background:rgba(245,245,242,.07)}
+.msg.is-open::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--porcelain)}
+.msg-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.msg-top b{font-weight:600;min-width:0}
+.msg-to{font-size:var(--fs-sm);color:var(--text-2)}
+.msg-preview{font-size:var(--fs-sm);color:var(--text-3);line-height:1.55}
+.msg-foot{margin-top:4px}
+.desk-list .empty{margin:18px;border-style:dashed}
+.desk-pane{min-width:0;display:flex;flex-direction:column}
+.pane-empty{display:grid;justify-items:center;align-content:center;gap:8px;flex:1;padding:60px 24px;text-align:center;color:var(--text-3)}
+.pane-empty img{width:34px;height:34px;opacity:.35;margin-bottom:6px}
+.pane-empty h3{font:400 var(--fs-xl)/1.2 var(--font-display);color:var(--text)}
+.pane-empty p{max-width:36ch;font-size:var(--fs-sm)}
+.pane-empty .btn{margin-top:12px}
+.compose{display:flex;flex-direction:column;gap:18px;padding:0 clamp(18px,2.6vw,30px) 26px;flex:1}
+.pane-bar{display:flex;align-items:center;gap:12px;margin:0 calc(clamp(18px,2.6vw,30px)*-1);padding:12px clamp(18px,2.6vw,30px);border-bottom:1px solid var(--line)}
+.pane-title{margin-right:auto;font-size:var(--fs-sm);font-weight:550;color:var(--text-2)}
+.pane-back{display:none;margin-left:-8px}
+.compose-head{display:grid;gap:16px}
+.compose .paper-input,.compose .field textarea.paper-input{min-height:340px}
+.compose-foot{display:grid;gap:10px}
+.compose-foot .hint{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.send-gate{display:grid;gap:14px;padding:18px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface-2)}
+@media(max-width:980px){
+  .desk{grid-template-columns:1fr;min-height:0}
+  .desk-list{max-height:none;min-height:420px;border-right:0}
+  .desk-pane{display:none}
+  .desk.show-pane .desk-list{display:none}
+  .desk.show-pane .desk-pane{display:flex}
+  .pane-back{display:inline-flex}
+  .compose .paper-input{min-height:280px}
+}

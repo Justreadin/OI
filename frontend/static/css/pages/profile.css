@@ -1,0 +1,23 @@
+/* Profile: an evidence vault. Two systems, kept visibly distinct. */
+.vault{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3.4vw,48px);align-items:start}
+.vault-tabs{display:none;margin-top:26px}
+.group+.group{margin-top:8px;border-top:1px solid var(--line)}
+.group-title{padding:18px 0 4px;font-size:var(--fs-sm);font-weight:600;color:var(--text)}
+.group-title .quiet{font-weight:400;margin-left:6px}
+.file{display:flex;align-items:center;gap:14px}
+.file-ico{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--line-2);border-radius:var(--r-md);color:var(--text-2)}
+.hash-line{overflow-wrap:anywhere;font-size:11.5px}
+.integrity{margin-top:clamp(28px,4vw,44px)}
+@media(max-width:900px){
+  .vault{grid-template-columns:1fr}
+  .vault-tabs{display:flex}
+  .vault .section-head{display:none}
+  .vault[data-view=record] [data-col=evidence],.vault[data-view=evidence] [data-col=record]{display:none}
+  .vault{margin-top:18px}
+}
+
+.rec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rec-grid .wide{grid-column:1/-1}
+.rec-grid .field-err{min-height:0;font-size:var(--fs-xs);color:var(--bad)}.rec-grid .field-err:empty{display:none}
+.rec-grid input[type=month]{min-height:42px}
+@media(max-width:640px){.rec-grid{grid-template-columns:1fr}}

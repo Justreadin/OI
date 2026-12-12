@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08080A">
+  <title>Set up your workspace · Vardinal</title>
+
+  <link rel="icon" type="image/svg+xml" href="/static/assets/brand/svg/vardinal-emblem-white.svg">
+  <link rel="preload" href="/static/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/vardinal/system.css">
+  <link rel="stylesheet" href="/static/css/pages/onboarding.css">
+</head>
+
+<body>
+  <div class="ob">
+
+    <header class="ob-top">
+      <a class="ob-brand" href="/briefing" aria-label="Vardinal">
+        <img src="/static/assets/brand/svg/vardinal-emblem-white.svg" alt="" width="28" height="28">
+        <b>VARDINAL</b>
+      </a>
+      <a class="btn-link" href="/briefing" id="skipAll">Skip setup</a>
+    </header>
+
+    <div class="ob-progress" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="bar">
+      <i class="on"></i>
+      <i></i>
+      <i></i>
+    </div>
+
+    <main class="ob-stage" id="stage" aria-live="polite"></main>
+
+    <footer class="ob-foot">
+      Everything here can be changed later in Profile and Settings.
+    </footer>
+
+  </div>
+
+  <datalist id="countries">
+    <option>Nigeria</option>
+    <option>Ghana</option>
+    <option>Kenya</option>
+    <option>South Africa</option>
+    <option>Egypt</option>
+    <option>Rwanda</option>
+    <option>Uganda</option>
+    <option>Tanzania</option>
+    <option>Ethiopia</option>
+    <option>Senegal</option>
+    <option>Morocco</option>
+    <option>United Kingdom</option>
+    <option>United States</option>
+    <option>Canada</option>
+    <option>Ireland</option>
+    <option>Germany</option>
+    <option>France</option>
+    <option>Netherlands</option>
+    <option>Spain</option>
+    <option>Portugal</option>
+    <option>Italy</option>
+    <option>Sweden</option>
+    <option>Norway</option>
+    <option>Denmark</option>
+    <option>Switzerland</option>
+    <option>United Arab Emirates</option>
+    <option>Saudi Arabia</option>
+    <option>Qatar</option>
+    <option>India</option>
+    <option>Singapore</option>
+    <option>Australia</option>
+    <option>New Zealand</option>
+    <option>Brazil</option>
+    <option>Mexico</option>
+    <option>Remote / Anywhere</option>
+  </datalist>
+
+  <script type="module">
+    import {
+      currentUser,
+      patch,
+      post,
+      esc
+    } from '/static/js/vardinal/api.js';
+
+    const user = await currentUser();
+
+    if (!user) {
+      location.replace('/auth?mode=login');
+    }
+
+    const stage = document.getElementById('stage');
+    const bar = document.getElementById('bar');
+
+    const first = (user?.displayName || '').trim().split(/\s+/)[0];
+
+    const TRACKS = [
+      'Product',
+      'Engineering',
+      'Design',
+      'Data',
+      'Marketing',
+      'Growth',
+      'Sales',
+      'Operations',
+      'Finance',
+      'Customer success',
+      'People & HR',
+      'Legal',
+      'Healthcare',
+      'Education'
+    ];
+
+    const state = {
+      tracks: new Set(),
+      country: '',
+      relocation: 'open',
+      file: null
+    };
+
+    let step = 1;
+
+    const ICON = {
+      arrow: '<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+      back: '<svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+      file: '<svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/></svg>',
+      check: '<svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+    };
+
+
+    function paintBar() {
+      bar.setAttribute('aria-valuenow', step);
+
+      [...bar.children].forEach((item, index) => {
+        item.classList.toggle('on', index < step);
+      });
+    }
+
+
+    function go(nextStep) {
+      step = nextStep;
+      paintBar();
+      render();
+    }
+
+
+    function showError(message) {
+      const existing = stage.querySelector('.ob-err');
+
+      if (existing) {
+        existing.textContent = message;
+        return;
+      }
+
+      const error = document.createElement('p');
+      error.className = 'ob-err';
+      error.textContent = message;
+
+      stage.querySelector('.ob-card')?.append(error);
+    }
+
+
+    function clearError() {
+      stage.querySelector('.ob-err')?.remove();
+    }
+
+
+    function nav(canBack, next, label = 'Continue', skip = true) {
+      return `
+    <div class="ob-nav">
+      ${canBack
+          ? `<button class="btn quiet" type="button" id="back">${ICON.back} Back</button>`
+          : '<span></span>'
+        }
+
+      <div class="cluster">
+        ${skip
+          ? '<button class="btn quiet" type="button" id="skip">Skip</button>'
+          : ''
+        }
+
+        <button class="btn primary lg" type="button" id="next">
+          ${label} ${ICON.arrow}
+        </button>
+      </div>
+    </div>
+  `;
+    }
+
+
+    function render() {
+
+      // --------------------------------------------------
+      // STEP 1: WORK INTERESTS
+      // --------------------------------------------------
+
+      if (step === 1) {
+
+        stage.innerHTML = `
+      <section class="ob-card" data-step="1">
+
+        <p class="ob-kicker">Step 1 of 3</p>
+
+        <h1>
+          ${first ? `Welcome, ${esc(first)}. ` : ''}
+          What kind of work are you looking for?
+        </h1>
+
+        <p class="ob-sub">
+          Pick a few areas. Vardinal uses them to surface relevant opportunities.
+        </p>
+
+        <div class="chips ob-chips" id="chips">
+          ${[...new Set([...TRACKS, ...state.tracks])]
+            .map(track => `
+                <button
+                  class="chip"
+                  type="button"
+                  aria-pressed="${state.tracks.has(track)}"
+                  data-t="${esc(track)}"
+                >
+                  ${esc(track)}
+                </button>
+              `)
+            .join('')
+          }
+        </div>
+
+        <form class="ob-add" id="addForm">
+          <input
+            id="custom"
+            placeholder="Something else? Add it"
+            maxlength="40"
+            aria-label="Add another area"
+          >
+          <button class="btn" type="submit">Add</button>
+        </form>
+
+        ${nav(false, 2)}
+      </section>
+    `;
+
+        stage.querySelector('#chips').onclick = event => {
+          const button = event.target.closest('[data-t]');
+
+          if (!button) return;
+
+          const track = button.dataset.t;
+
+          if (state.tracks.has(track)) {
+            state.tracks.delete(track);
+          } else {
+            state.tracks.add(track);
+          }
+
+          button.setAttribute(
+            'aria-pressed',
+            String(state.tracks.has(track))
+          );
+        };
+
+
+        stage.querySelector('#addForm').onsubmit = event => {
+          event.preventDefault();
+
+          const input = stage.querySelector('#custom');
+          const value = input.value.trim();
+
+          if (!value) return;
+
+          state.tracks.add(value);
+
+          render();
+
+          stage.querySelector('#custom')?.focus();
+        };
+
+
+        stage.querySelector('#next').onclick = async event => {
+          await save(
+            event.currentTarget,
+            { tracks: [...state.tracks] },
+            2
+          );
+        };
+
+
+        stage.querySelector('#skip').onclick = () => go(2);
+      }
+
+
+      // --------------------------------------------------
+      // STEP 2: LOCATION AND RELOCATION
+      // --------------------------------------------------
+
+      if (step === 2) {
+
+        const relocationOptions = [
+          ['open', 'Open to relocation'],
+          ['case_by_case', 'Case by case'],
+          ['remote_only', 'Remote only']
+        ];
+
+        stage.innerHTML = `
+      <section class="ob-card" data-step="2">
+
+        <p class="ob-kicker">Step 2 of 3</p>
+
+        <h1>Where do you want to work?</h1>
+
+        <p class="ob-sub">
+          Your country helps with eligibility and relevance.
+          You can set work authorisation and salary later in Settings.
+        </p>
+
+        <div class="field">
+          <label for="country">Where do you live?</label>
+
+          <input
+            id="country"
+            list="countries"
+            placeholder="Start typing a country"
+            autocomplete="off"
+            value="${esc(state.country)}"
+          >
+        </div>
+
+        <div class="field" style="margin-top:22px">
+
+          <span class="label">Are you open to moving?</span>
+
+          <div class="chips" role="radiogroup" aria-label="Relocation">
+
+            ${relocationOptions.map(([value, label]) => `
+                <button
+                  class="chip"
+                  type="button"
+                  role="radio"
+                  aria-checked="${state.relocation === value}"
+                  aria-pressed="${state.relocation === value}"
+                  data-r="${value}"
+                >
+                  ${label}
+                </button>
+              `).join('')
+          }
+
+          </div>
+        </div>
+
+        ${nav(true, 3)}
+      </section>
+    `;
+
+
+        stage.querySelectorAll('[data-r]').forEach(button => {
+
+          button.onclick = () => {
+
+            state.relocation = button.dataset.r;
+
+            stage.querySelectorAll('[data-r]').forEach(item => {
+
+              const selected = item === button;
+
+              item.setAttribute('aria-pressed', String(selected));
+              item.setAttribute('aria-checked', String(selected));
+
+            });
+
+          };
+
+        });
+
+
+        stage.querySelector('#country').focus();
+
+        stage.querySelector('#back').onclick = () => go(1);
+
+
+        stage.querySelector('#next').onclick = async event => {
+
+          state.country = stage.querySelector('#country').value.trim();
+
+          await save(
+            event.currentTarget,
+            {
+              residence_country: state.country || null,
+              relocation_willingness: state.relocation
+            },
+            3
+          );
+
+        };
+
+
+        stage.querySelector('#skip').onclick = () => go(3);
+
+      }
+
+
+      // --------------------------------------------------
+      // STEP 3: CV UPLOAD
+      // --------------------------------------------------
+
+      if (step === 3) {
+
+        stage.innerHTML = `
+      <section class="ob-card" data-step="3">
+
+        <p class="ob-kicker">Step 3 of 3</p>
+
+        <h1>Add your CV.</h1>
+
+        <p class="ob-sub">
+          Upload a CV you already have. Vardinal stores it as a versioned
+          file and never edits it. You can add more documents in Profile.
+        </p>
+
+        <label class="drop" id="drop" for="cv">
+
+          <span class="drop-ico">${ICON.file}</span>
+
+          <b id="dropName">
+            ${state.file ? esc(state.file.name) : 'Choose a file'}
+          </b>
+
+          <small>
+            ${state.file ? 'Ready to upload' : 'PDF or Word. Drag it here or browse.'}
+          </small>
+
+          <input
+            id="cv"
+            type="file"
+            accept=".pdf,.doc,.docx,.rtf,.txt"
+          >
+
+        </label>
+
+        ${nav(true, 0, 'Finish setup')}
+      </section>
+    `;
+
+
+        const input = stage.querySelector('#cv');
+        const drop = stage.querySelector('#drop');
+
+
+        const pick = file => {
+
+          state.file = file || null;
+
+          stage.querySelector('#dropName').textContent =
+            file ? file.name : 'Choose a file';
+
+          drop.classList.toggle('has', !!file);
+
+          const small = drop.querySelector('small');
+
+          if (small) {
+            small.textContent = file
+              ? 'Ready to upload'
+              : 'PDF or Word. Drag it here or browse.';
+          }
+
+        };
+
+
+        input.onchange = () => pick(input.files[0]);
+
+
+        ['dragover', 'dragenter'].forEach(eventName => {
+
+          drop.addEventListener(eventName, event => {
+            event.preventDefault();
+            drop.classList.add('over');
+          });
+
+        });
+
+
+        ['dragleave', 'drop'].forEach(eventName => {
+
+          drop.addEventListener(eventName, event => {
+            event.preventDefault();
+            drop.classList.remove('over');
+          });
+
+        });
+
+
+        drop.addEventListener('drop', event => {
+
+          const file = event.dataTransfer?.files?.[0];
+
+          if (file) pick(file);
+
+        });
+
+
+        if (state.file) {
+          drop.classList.add('has');
+        }
+
+
+        stage.querySelector('#back').onclick = () => go(2);
+
+        stage.querySelector('#next').onclick = finish;
+
+      }
+
+    }
+
+
+    // --------------------------------------------------
+    // SAVE PREFERENCES
+    // --------------------------------------------------
+
+    async function save(button, data, nextStep) {
+
+      button.disabled = true;
+
+      clearError();
+
+      try {
+
+        await patch('/api/preferences', data);
+
+        go(nextStep);
+
+      } catch (error) {
+
+        console.error('Onboarding preference save failed:', error);
+
+        button.disabled = false;
+
+        showError(
+          'We couldn’t save that just now. Please try again, or skip this step and update it later in Settings.'
+        );
+
+      }
+
+    }
+
+
+    // --------------------------------------------------
+    // COMPLETE ONBOARDING
+    // --------------------------------------------------
+
+    async function finish(event) {
+
+      const button = event.currentTarget;
+
+      button.disabled = true;
+
+      clearError();
+
+      const originalLabel = button.innerHTML;
+
+      button.innerHTML = `Preparing your workspace… ${ICON.arrow}`;
+
+
+      // CV upload is optional. An upload failure should not prevent
+      // the user from completing the rest of onboarding.
+
+      let cvUploadFailed = false;
+
+
+      if (state.file) {
+
+        try {
+
+          const formData = new FormData();
+
+          formData.append('file', state.file);
+          formData.append('category', 'cv');
+
+          formData.append(
+            'title',
+            state.file.name.replace(/\.[^.]+$/, '')
+          );
+
+          await post('/api/workspace/evidence-assets', formData);
+
+        } catch (error) {
+
+          console.error('Onboarding CV upload failed:', error);
+
+          cvUploadFailed = true;
+
+        }
+
+      }
+
+
+      // IMPORTANT:
+      // The backend route is PATCH /api/onboarding.
+      // OnboardingRequest requires:
+      //   step: string
+      //   status: "in_progress" | "completed"
+
+      try {
+
+        await patch('/api/onboarding', {
+          step: 'completed',
+          status: 'completed'
+        });
+
+      } catch (error) {
+
+        console.error('Onboarding completion failed:', error);
+
+        button.disabled = false;
+        button.innerHTML = originalLabel;
+
+        showError(
+          'We couldn’t complete your workspace setup. Please try again.'
+        );
+
+        return;
+
+      }
+
+
+      // Only show the success state after the backend confirms completion.
+
+      stage.innerHTML = `
+    <section class="ob-card done">
+
+      <span class="done-ico">${ICON.check}</span>
+
+      <h1>Your workspace is ready.</h1>
+
+      <p class="ob-sub">
+        Your Briefing and Explore are set up around what you told us.
+        Add more to your Profile whenever you like.
+      </p>
+
+      ${cvUploadFailed
+          ? `
+            <p class="ob-sub">
+              Your workspace is ready, but your CV could not be uploaded.
+              You can add it later from Profile.
+            </p>
+          `
+          : ''
+        }
+
+      <a class="btn primary lg" href="/briefing" id="enter">
+        Enter your workspace ${ICON.arrow}
+      </a>
+
+    </section>
+  `;
+
+
+      bar.querySelectorAll('i').forEach(item => {
+        item.classList.add('on');
+      });
+
+
+      const next = new URLSearchParams(location.search).get('next');
+
+      const destination =
+        next &&
+          next.startsWith('/') &&
+          !next.startsWith('//') &&
+          !next.startsWith('/auth') &&
+          !next.startsWith('/onboarding')
+          ? next
+          : '/briefing';
+
+
+      document.getElementById('enter').href = destination;
+
+      setTimeout(() => {
+        location.href = destination;
+      }, 2600);
+
+    }
+
+
+    // --------------------------------------------------
+    // KEYBOARD NAVIGATION
+    // --------------------------------------------------
+
+    document.addEventListener('keydown', event => {
+
+      if (
+        event.key === 'Enter' &&
+        event.target.tagName !== 'BUTTON' &&
+        event.target.tagName !== 'TEXTAREA' &&
+        event.target.id !== 'custom'
+      ) {
+
+        document.getElementById('next')?.click();
+
+      }
+
+    });
+
+
+    if (user) {
+      paintBar();
+      render();
+    }
+
+  </script>
+</body>
+
+</html>

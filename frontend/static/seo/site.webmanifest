@@ -1,0 +1,51 @@
+{
+    "name": "Vardinal",
+    "short_name": "Vardinal",
+    "description": "Private career intelligence for job seekers.",
+    "start_url": "/briefing",
+    "display": "standalone",
+    "background_color": "#08080A",
+    "theme_color": "#08080A",
+    "icons": [
+        {
+            "src": "/static/assets/brand/favicon/favicon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/static/assets/brand/favicon/favicon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/static/assets/brand/favicon/favicon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "/static/assets/brand/favicon/favicon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "screenshots": [
+        {
+            "src": "/static/assets/brand/screenshots/briefing-wide.png",
+            "sizes": "1920x1080",
+            "type": "image/png",
+            "form_factor": "wide",
+            "label": "Vardinal Briefing workspace"
+        },
+        {
+            "src": "/static/assets/brand/screenshots/briefing-mobile.png",
+            "sizes": "1080x1920",
+            "type": "image/png",
+            "form_factor": "narrow",
+            "label": "Vardinal Briefing on mobile"
+        }
+    ]
+}

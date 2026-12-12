@@ -1,0 +1,32 @@
+/* Briefing: an editorial decision desk. Next actions lead; metrics are a quiet ledger. */
+.brief-head{margin-bottom:clamp(24px,3vw,36px)}
+.brief-head h1{font-size:clamp(2.7rem,5.4vw,4.6rem)}
+.brief-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:clamp(32px,5vw,72px);align-items:start}
+.brief-main>section:first-child .section-head{margin-top:clamp(30px,4vw,44px)}
+.brief-main>section+section{margin-top:clamp(8px,2vw,24px)}
+.lead-action{display:grid;gap:12px;justify-items:start;padding:clamp(22px,3vw,32px);border:1px solid var(--line-2);border-radius:var(--r-lg);background:var(--surface-2)}
+.lead-action.is-high{border-color:rgba(217,186,124,.38)}
+.lead-action h3{max-width:24ch;font:400 clamp(1.7rem,3vw,2.3rem)/1.12 var(--font-display);letter-spacing:-.01em;text-wrap:balance}
+.lead-action p{max-width:60ch;color:var(--text-2);line-height:1.65}
+.lead-action .btn{margin-top:6px}
+.action-list{margin-top:4px}
+.action-list .row{padding:18px 4px}
+.port-row{padding:15px 0;transition:background .15s}
+.port-row:hover h4{text-decoration:underline;text-decoration-color:var(--line-3);text-underline-offset:3px}
+.port-row .row-aside .i{color:var(--text-3)}
+.brief-rail .section-head:first-child{margin-top:clamp(30px,4vw,44px)}
+.brief-rail section+section{border-top:1px solid var(--line);margin-top:clamp(28px,3vw,40px)}
+.brief-rail section+section .section-head{margin-top:clamp(24px,3vw,32px)}
+.dates{display:grid;margin:0;padding:0;list-style:none}
+.dates li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.dates li:last-child{border-bottom:0}
+.date-block{display:grid;justify-items:center;line-height:1}
+.date-block b{font:400 2rem/1 var(--font-display)}
+.date-block span{margin-top:3px;font-size:var(--fs-xs);color:var(--text-3);text-transform:uppercase;letter-spacing:.08em}
+.date-body b{display:block;font-weight:550;line-height:1.35}
+.date-body span{display:block;margin-top:2px;font-size:var(--fs-sm);color:var(--text-3)}
+.date-rel{font-size:var(--fs-xs);color:var(--text-2);white-space:nowrap}
+.rail-empty{padding:4px 0 8px}
+.foot-note{display:flex;align-items:center;gap:9px;margin-top:clamp(36px,5vw,60px);padding-top:18px;border-top:1px solid var(--line);font-size:var(--fs-sm);color:var(--text-3)}
+@media(max-width:1000px){.brief-grid{grid-template-columns:1fr}}
+.brief-rail .dates li:has(.dream-mini){display:block;padding:11px 0}

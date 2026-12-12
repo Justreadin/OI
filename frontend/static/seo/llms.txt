@@ -1,0 +1,33 @@
+# Vardinal
+
+> Vardinal is a private career intelligence workspace for job seekers. It helps people discover opportunities, understand what each role needs, prepare applications grounded in their real experience, and keep a trustworthy record of what they submit. Tagline: Make every application defensible.
+
+## Key facts
+- Not a job board and not an auto-apply bot. Users review, approve and submit themselves.
+- Does not create or edit CVs. Users select exact versions of documents they own.
+- AI drafts cover letters and screening answers only from evidence the user provides, and asks for missing facts instead of inventing them.
+- Opportunities never become applications automatically. Approval is bound to one exact revision and is not submission.
+- Submissions are shown as candidate-reported unless there is evidence of verification or employer acknowledgement.
+- Dream Companies are employers a user wants to work for. They never change fit ranking.
+- Share links expose one saved opportunity, expire, and can be revoked. They never expose the sender's profile or applications.
+- Sign-in: email and password (minimum 12 characters), Google, or passwordless email link. Email verification is required.
+
+## Pages
+- [Pricing](https://vardinal.com/pricing): 7-day trial, then Plus or Pro with prices set for your country. Same product everywhere.
+- [How Vardinal works](https://vardinal.com/how-it-works): See how Vardinal takes you from discovering opportunities to a reviewed, approved and tracked application, in eight clear steps, with you in control throughout.
+- [Opportunity intelligence for job seekers](https://vardinal.com/opportunities): Understand a role before you apply. Vardinal shows fit, eligibility, source, freshness and employer verification for every opportunity, so you spend time on roles worth your effort.
+- [Application Studio](https://vardinal.com/learn/application-studio): Application Studio adapts to each employer’s process. Learn how to select your CV version, draft cover letters, answer screening questions, approve a revision and record your submission.
+- [Evidence and your Professional Record](https://vardinal.com/learn/evidence-and-profile): Your Professional Record and versioned evidence library are the source of truth for Vardinal. Learn how drafts, publishing and document versions keep applications accurate.
+- [Dream Companies](https://vardinal.com/learn/dream-companies): Add the companies you want to work for and let Vardinal monitor their career pages, match new roles to your profile and show what keywords matched and what is missing.
+- [Sharing opportunities](https://vardinal.com/learn/share-opportunities): Send a role to a friend or mentor with a secure link that expires. They see the opportunity only, never your profile, documents or applications.
+- [Correspondence and Gmail](https://vardinal.com/learn/correspondence): Draft, review and send career emails from Vardinal, linked to the application they belong to. Learn how Gmail sending works and why sent does not mean received.
+- [Frequently asked questions](https://vardinal.com/faq): Quick answers about what Vardinal is, how AI drafting works, what it never does, how submissions are tracked, dream companies, sharing, sign-in and account deletion.
+- [How Vardinal protects your data and your actions](https://vardinal.com/trust): Nothing consequential happens without you. See how Vardinal scopes your data, versions your evidence, binds approval to one revision and never claims employer receipt without proof.
+- [Contact Vardinal](https://vardinal.com/contact): Contact Vardinal for support, privacy requests or general enquiries. Find the right address and what to include so we can help quickly.
+- [Privacy policy](https://vardinal.com/privacy): How Vardinal collects, uses, shares and protects personal information, and the choices and rights you have, including account deletion.
+- [Terms of service](https://vardinal.com/terms): The terms that govern your use of Vardinal, including your account, acceptable use, AI-assisted content, third-party listings and limits of liability.
+- [Cookies and browser storage](https://vardinal.com/cookies): How Vardinal uses cookies and browser storage to keep you signed in, remember sign-in steps and protect your account.
+- [Vardinal guides](https://vardinal.com/learn): Guides to every part of Vardinal: opportunity intelligence, Application Studio, your Professional Record, Dream Companies, sharing and correspondence.
+
+## Sign up
+- [Create account](https://vardinal.com/auth?mode=signup)

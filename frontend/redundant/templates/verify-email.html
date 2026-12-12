@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080A"><title>Verify email · Vardinal</title><link rel="preload" href="/static/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/css/vardinal/system.css"><link rel="stylesheet" href="/static/css/pages/auth.css"><link rel="icon" href="/static/assets/brand/favicon/favicon.ico" sizes="any"></head><body><main class="auth-layout"><section class="auth-editorial"><a class="auth-brand" href="/"><img class="brand-symbol" src="/static/assets/brand/svg/vardinal-emblem-white.svg" alt="" width="34" height="34"><span><b>VARDINAL</b><small>PRIVATE CAREER INTELLIGENCE</small></span></a><div class="auth-quote">One step from a <em>verified</em> workspace.</div><div class="auth-editorial-foot">PRIVATE BY DESIGN · BUILT AROUND YOUR RECORD</div></section><section class="auth-form-side"><div class="auth-card" id="card"></div></section></main><script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, onAuthStateChanged, sendEmailVerification, reload } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+const card=document.getElementById('card');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let auth;
+try{const r=await fetch('/api/v16/client-config',{headers:{Accept:'application/json'}});if(!r.ok)throw 0;const cfg=await r.json();if(!cfg.apiKey||!cfg.projectId)throw 0;auth=getAuth(initializeApp(cfg))}
+catch{card.innerHTML='<div class="auth-kicker">UNAVAILABLE</div><h1>We can’t reach sign-in right now.</h1><p>Please try again in a moment.</p><a class="btn" href="/auth?mode=login">Back to sign in</a>';throw new Error('auth config')}
+const params=new URLSearchParams(location.search);
+const safeNext=()=>{const n=params.get('next');return n&&n.startsWith('/')&&!n.startsWith('//')&&!n.startsWith('/auth')&&!n.startsWith('/onboarding')?n:''};
+const loginUrl=()=>'/auth?mode=login'+(safeNext()?'&next='+encodeURIComponent(safeNext()):'');
+const COOL=60;let timer=0;
+onAuthStateChanged(auth,async user=>{
+  if(!user){location.replace(loginUrl());return}
+  if(user.emailVerified){location.replace(loginUrl());return}
+  card.innerHTML=`<div class="auth-kicker">ONE LAST STEP</div><h1>Verify your email.</h1><p>We sent a link to <b>${esc(user.email)}</b>. Open it to confirm your address, then return here.</p><button id="check" type="button" class="primary-action">I’ve verified my email</button><button class="secondary" id="resend" type="button">Resend verification email</button><div class="notice" id="notice" role="status" aria-live="polite"></div><div class="auth-links"><a class="btn-link" href="${loginUrl()}">Use a different account</a></div>`;
+  const n=card.querySelector('#notice'),resend=card.querySelector('#resend'),check=card.querySelector('#check');
+  check.style.cssText='background:var(--porcelain);border-color:var(--porcelain);color:var(--obsidian);margin-bottom:10px';
+  const cool=()=>{timer=COOL;resend.disabled=true;const t=setInterval(()=>{timer--;if(timer<=0){clearInterval(t);resend.disabled=false;resend.textContent='Resend verification email'}else resend.textContent=`Resend in ${timer}s`},1000);resend.textContent=`Resend in ${timer}s`};
+  resend.onclick=async()=>{try{await sendEmailVerification(user,{url:location.origin+'/auth?mode=login'+(safeNext()?'&next='+encodeURIComponent(safeNext()):''),handleCodeInApp:false});n.textContent='Verification email sent. Check your inbox.'}catch{n.textContent='We couldn’t send that just now. Please wait a moment and try again.'}cool()};
+  check.onclick=async()=>{check.disabled=true;try{await reload(user)}catch{}if(auth.currentUser?.emailVerified){location.replace(loginUrl())}else{n.textContent='Not verified yet. Open the link in your email, then try again.';check.disabled=false}};
+});
+</script></body></html>

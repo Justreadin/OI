@@ -1,0 +1,46 @@
+/* Public share page: a stranger's first look at Vardinal. Calm, useful, and quietly persuasive. */
+.share-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(32px,6vw,88px);align-items:start;padding-top:clamp(36px,6vw,72px)}
+.ribbon{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;padding:6px 14px;border:1px solid var(--line-2);border-radius:999px;font-size:var(--fs-sm);color:var(--text-2)}
+.ribbon .dot{width:7px;height:7px;border-radius:50%;background:var(--porcelain)}
+.share-hero{display:flex;gap:20px;align-items:flex-start}
+.monogram.big{width:60px;height:60px;font-size:30px}
+.share-hero h1{font:400 clamp(2.4rem,5vw,4rem)/1.02 var(--font-display);letter-spacing:-.018em;text-wrap:balance}
+.share-hero .sub{margin-top:12px;font-size:var(--fs-md);color:var(--text-2)}
+.chips-row{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
+.pill{display:inline-flex;align-items:center;height:30px;padding:0 14px;border:1px solid var(--line-2);border-radius:999px;font-size:var(--fs-sm);color:var(--text-2);text-transform:capitalize}
+.pill.hot{border-color:rgba(217,186,124,.4);color:var(--warn);text-transform:none}
+.desc{margin-top:clamp(30px,4vw,48px)}
+.desc h2{margin-bottom:14px;font:400 var(--fs-xl)/1.15 var(--font-display)}
+.share-read .prose{max-width:66ch;color:#D5D5D1;font-size:1.04rem;line-height:1.85;white-space:pre-wrap}
+.share-read .notice{margin-top:34px}
+.invite{position:sticky;top:90px}
+.invite .paper-pad{display:grid;gap:18px;padding:clamp(26px,3vw,36px)}
+.invite .tag{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+.invite h2{font:400 clamp(1.9rem,3vw,2.4rem)/1.08 var(--font-display);color:var(--ink);letter-spacing:-.01em;text-wrap:balance}
+.invite ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:var(--fs-sm);line-height:1.55;color:#33332F}
+.invite li{position:relative;padding-left:20px}
+.invite li::before{content:'';position:absolute;left:1px;top:.45em;width:10px;height:6px;border:1.7px solid var(--ink);border-top:0;border-right:0;transform:rotate(-45deg)}
+.invite li b{color:var(--ink)}
+.invite .btn.primary{width:100%;background:var(--ink);border-color:var(--ink);color:var(--porcelain)}
+.invite .btn.primary:hover{background:#000}
+.invite .fine{font-size:var(--fs-xs);line-height:1.6;color:var(--ink-2)}
+.invite .fine a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.invite .fine.err{color:#8A3A44}
+.why{padding-top:clamp(64px,9vw,120px)}
+.why h2{max-width:20ch;font:400 clamp(2rem,4vw,3.2rem)/1.06 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:34px}
+.why-grid>div{padding-top:18px;border-top:1px solid var(--line-2)}
+.why-grid b{font:400 1.5rem/1.2 var(--font-display)}
+.why-grid p{margin-top:8px;color:var(--text-2);line-height:1.65;font-size:var(--fs-sm)}
+.gone{display:grid;justify-items:center;gap:18px;text-align:center;padding:clamp(70px,12vw,150px) 0 0}
+.gone img{opacity:.5}
+.gone h1{font:400 clamp(2.4rem,5.5vw,4rem)/1.04 var(--font-display);letter-spacing:-.015em}
+.gone p{max-width:52ch;color:var(--text-2);line-height:1.7}
+@media(max-width:960px){.share-grid{grid-template-columns:1fr}.invite{position:static;order:2}.why-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.share-hero{gap:14px}.monogram.big{width:46px;height:46px;font-size:23px}}
+.share-grid>*{min-width:0}
+.share-hero h1,.share-hero .sub{overflow-wrap:anywhere}
+
+.share-read .prose.rich{white-space:normal}
+.prose.rich p{margin:0 0 1em}.prose.rich h3,.prose.rich h4{margin:1.5em 0 .5em;font:400 1.3rem/1.25 var(--font-display);color:var(--text)}
+.prose.rich ul,.prose.rich ol{margin:0 0 1em;padding-left:1.3em;display:grid;gap:.35em}.prose.rich strong{color:var(--text);font-weight:600}

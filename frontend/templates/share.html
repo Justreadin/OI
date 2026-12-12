@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08080A"><meta name="robots" content="noindex,nofollow"><meta property="og:site_name" content="Vardinal"><meta property="og:title" content="An opportunity shared with you · Vardinal"><meta property="og:description" content="Read the role, then track it in your own private workspace."><title>Shared opportunity · Vardinal</title><link rel="icon" type="image/svg+xml" href="/static/assets/brand/svg/vardinal-emblem-white.svg"><link rel="preload" href="/static/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/static/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/static/css/vardinal/system.css"><link rel="stylesheet" href="/static/css/pages/public.css"><link rel="stylesheet" href="/static/css/pages/site.css"><link rel="stylesheet" href="/static/css/pages/share.css"></head>
+<body>
+<header class="pub-head"><a class="pub-brand" href="/" aria-label="Vardinal home"><img src="/static/assets/brand/svg/vardinal-emblem-white.svg" alt="" width="28" height="28"><b>VARDINAL</b></a><div class="pub-cta"><a class="btn quiet sm" id="signinTop" href="/auth?mode=login">Sign in</a><a class="btn primary sm" id="joinTop" href="/auth?mode=signup">Get started</a></div></header>
+<main id="main"><div class="wrap"><div class="skeleton" style="padding-top:60px;max-width:640px"><div class="sk lg"></div><div class="sk w80"></div><div class="sk w60"></div></div></div></main>
+<script type="module">
+import {currentUser,post,esc,date} from '/static/js/vardinal/api.js';
+import {safeHtml,toPlainText} from '/static/js/vardinal/richtext.js';
+const main=document.getElementById('main');
+const parts=location.pathname.replace(/^\/share\/?/,'').split('/').filter(Boolean).map(decodeURIComponent);
+const token=parts.length>1?parts[1]:parts[0];
+const oppId=parts.length>1?parts[0]:new URLSearchParams(location.search).get('o');
+const here=location.pathname+location.search;
+const join=`/auth?mode=signup&next=${encodeURIComponent(here)}`,login=`/auth?mode=login&next=${encodeURIComponent(here)}`;
+document.getElementById('signinTop').href=login;document.getElementById('joinTop').href=join;
+const ARR='<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+function gone(){
+  main.innerHTML=`<div class="wrap"><section class="gone"><img src="/static/assets/brand/svg/vardinal-emblem-white.svg" alt="" width="48" height="48"><h1>This link is no longer active.</h1><p>It may have expired or been withdrawn by the person who shared it. Searching for work is hard enough. Vardinal helps you keep every opportunity organised in one private place.</p><div class="cluster" style="justify-content:center"><a class="btn primary lg" href="${join}">Create your workspace</a><a class="btn lg" href="${login}">Sign in</a></div></section></div>`;
+}
+async function load(){
+  if(!token||!oppId){gone();return}
+  let opp;
+  try{
+    const r=await fetch(`/api/discovery/opportunities/${encodeURIComponent(oppId)}/share/${encodeURIComponent(token)}`,{headers:{Accept:'application/json'}});
+    if(!r.ok){gone();return}
+    const d=await r.json();opp=d.opportunity||d.snapshot||d;
+  }catch{gone();return}
+  const company=opp.company||opp.employer||'Employer';
+  const link=opp.source_url||opp.url||opp.original_listing_url;
+  const meta=[opp.location,opp.workplace_type||opp.work_mode,opp.employment_type||opp.type].filter(Boolean);
+  const deadline=opp.deadline||opp.application_deadline;
+  const user=await currentUser().catch(()=>null);
+  document.title=`${opp.title||'Opportunity'} at ${company} · Vardinal`;
+  main.innerHTML=`<div class="wrap share-grid">
+<article class="share-read">
+<p class="ribbon"><span class="dot"></span>Shared with you${opp.snapshot_at||opp.captured_at||opp.last_seen_at?` · Saved ${esc(date(opp.snapshot_at||opp.captured_at||opp.last_seen_at))}`:''}</p>
+<div class="share-hero"><span class="monogram big" aria-hidden="true">${esc(String(company).slice(0,1).toUpperCase())}</span><div><h1>${esc(opp.title||'Opportunity')}</h1><p class="sub">${esc(company)}</p></div></div>
+${meta.length||deadline?`<div class="chips-row">${meta.map(m=>`<span class="pill">${esc(m)}</span>`).join('')}${deadline?`<span class="pill hot">Deadline ${esc(date(deadline))}</span>`:''}</div>`:''}
+<section class="desc"><h2>About the role</h2>${toPlainText(opp.description||opp.summary||'')?`<div class="prose rich">${safeHtml(opp.description||opp.summary)}</div>`:'<p class="quiet">No description was recorded for this role.</p>'}</section>
+${opp.eligibility?`<section class="desc"><h2>Eligibility</h2><p class="muted">${esc(typeof opp.eligibility==='string'?opp.eligibility.replaceAll('_',' '):'See the original listing for eligibility details.')}</p></section>`:''}
+<div class="notice">${'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'}<span>This is a saved copy of the listing. The employer may have changed it since. Always confirm details on the employer’s own page before you apply.</span></div>
+${link?`<p style="margin-top:20px"><a class="btn" href="${esc(link)}" target="_blank" rel="noopener noreferrer">View the original listing ↗</a></p>`:''}
+</article>
+<aside class="invite"><div class="paper folded"><div class="paper-pad">
+<p class="tag">${user?'Welcome back':'Found something worth chasing?'}</p>
+<h2>${user?'Bring this into your workspace.':'Job hunting is hard. Keep it organised.'}</h2>
+<ul><li><b>Understand before you apply.</b> Know what a role really needs.</li><li><b>Evidence, not guesswork.</b> Applications built from your real experience.</li><li><b>One record for everything.</b> Every application, document and message together.</li></ul>
+${user?`<button class="btn primary lg" id="import" type="button">Import and start an application</button><p class="fine">You’ll apply from your own workspace. The person who shared this can’t see it.</p>`:`<a class="btn primary lg" href="${join}">Create your workspace</a><p class="fine">Already a member? <a href="${login}">Sign in to import this role</a>.</p>`}
+</div></div></aside></div>
+<section class="why wrap"><h2>Finding work shouldn’t feel like a second job.</h2><div class="why-grid"><div><b>Discover</b><p>Search opportunities, inspect employers and watch the companies you most want to join.</p></div><div><b>Prepare</b><p>Draft cover letters and answers from your own evidence, and choose the exact CV version to send.</p></div><div><b>Stay in control</b><p>You review, approve and submit. Vardinal keeps a trustworthy record of what actually happened.</p></div></div></section>`;
+  document.querySelector('#import')?.addEventListener('click',async e=>{
+    const b=e.currentTarget;b.disabled=true;b.textContent='Importing…';
+    try{const d=await post(`/api/discovery/share/${encodeURIComponent(token)}/apply`,{});const id=d?.application_id||d?.application?.id||d?.id;location.href=id?`/application-studio?id=${encodeURIComponent(id)}`:'/applications'}
+    catch(err){b.disabled=false;b.textContent='Import and start an application';const n=document.createElement('p');n.className='fine err';n.textContent=err.message||'We couldn’t import this opportunity. Please try again.';b.after(n)}
+  });
+}
+load();
+</script>
+</body></html>

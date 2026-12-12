@@ -1,0 +1,1194 @@
+{
+  "product": "Vardinal",
+  "version": "22.8.0-opportunity-sharing-and-application-continuity",
+  "release_type": "local_engineering_candidate",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "sha256": "1fe4c944ad4ade5fe568360f91fcdac6e4ec145a908dc40b290a5bba53e07e84",
+      "bytes": 122
+    },
+    {
+      "path": ".firebaserc",
+      "sha256": "7ab561fc80bd78d9adaf97815dbb2ac46bf45994f3f304e379c6d2cbeedd02dd",
+      "bytes": 21
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "9c96b3ee985618e258c7cfdc4d3e180e6c9733fc089777176cac5850ec4eee05",
+      "bytes": 299
+    },
+    {
+      "path": "AUDIT.md",
+      "sha256": "1a40dcdac2b68d2e0b2694ad4ff3904818a4106fbd8e0dd0779d0987a56a893a",
+      "bytes": 43937
+    },
+    {
+      "path": "AUDIT_REMEDIATION_REPORT.md",
+      "sha256": "8f0040dc0019f54264b1e50c160b4f32a9d1312994501f0e9554762e1ca98c5f",
+      "bytes": 8660
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "98cf37a36fb31c8a78b5916a0acdb6a70dc110dc162622dd2885590943b91176",
+      "bytes": 32590
+    },
+    {
+      "path": "CHANGELOG_V16.md",
+      "sha256": "876e08411880aea8b6a488f0540233bee1db3a1f59be9aca8d625cda5334d491",
+      "bytes": 2227
+    },
+    {
+      "path": "CHANGELOG_V16_TO_V17.md",
+      "sha256": "e056513b070efe8591f0b6b0a17cfb09ccd08025eaa0a964133545a1b64bb0db",
+      "bytes": 3893
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "9c7e296e77e0182ff8b95577aabdf9350824d3eceb2e9b01414161338ca93a96",
+      "bytes": 372
+    },
+    {
+      "path": "Dockerfile.v16",
+      "sha256": "84cd68212c280d5c6e15b1f979f6cc9634c434cd1c02f69e39f821868a8f2f71",
+      "bytes": 516
+    },
+    {
+      "path": "Dockerfile.v16.worker",
+      "sha256": "d3f1c84d441cf3bfaaf9035a592011070bccae651e18bfe04fbad34b1c3bbd5f",
+      "bytes": 293
+    },
+    {
+      "path": "ENGINEERING_EXCELLENCE_17_3_AUDIT.md",
+      "sha256": "ad6620aad37559ff35aa04217735752e5b8a952efb8524aa458f07966723ce9d",
+      "bytes": 3177
+    },
+    {
+      "path": "GLOBAL_COVERAGE_RESEARCH.md",
+      "sha256": "19c9352e20fe237e87b090700ed683ad004e176eec4423f0384c702e6f20adf1",
+      "bytes": 16955
+    },
+    {
+      "path": "GLOBAL_PLATFORM_SPEC.md",
+      "sha256": "60033ac926eebe38a5ea356476a79cb2d36b9a44692f314b39d83a079a1b755d",
+      "bytes": 2421
+    },
+    {
+      "path": "Opportunity_Intelligence_v16_0_Checkpoint_08_Validation_Report.md",
+      "sha256": "0d99185da1e65ac321e83751243a640a9a5ccb160e58470448434662985b6da0",
+      "bytes": 2559
+    },
+    {
+      "path": "PRODUCTION_LAUNCH_RUNBOOK.md",
+      "sha256": "3664585068a0424c3628f3a21e9908dd09a7b75a6c653b2e3f1b7d086b57f845",
+      "bytes": 7081
+    },
+    {
+      "path": "RAILWAY_WORKER_SETUP.md",
+      "sha256": "81b071a87cd9f52d2f656ef4fc906c6711cf860888c70e89bab64ec896c11b60",
+      "bytes": 951
+    },
+    {
+      "path": "README.md",
+      "sha256": "be31c262b4fad44dcc26a3315a3058c0f579e9fd92f6aad1ddb94aa0e1915ab6",
+      "bytes": 3706
+    },
+    {
+      "path": "README_V16_TO_V17.md",
+      "sha256": "6454989dd7c57107977bc8e4ecf30e9497aa861eb76941d09e238d007101b3ef",
+      "bytes": 4386
+    },
+    {
+      "path": "REMEDIATION_STATUS.md",
+      "sha256": "2006f98a538fc2b8431d6e60d4e439fdfb3074aac316e298c6363fbecc7d0081",
+      "bytes": 4142
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "sha256": "d78b5b6fadb61a7ec70fbe90d45004a069e87194392e6098664471489ab54ebf",
+      "bytes": 20639
+    },
+    {
+      "path": "SOURCE_INTEGRATION_GUIDE.md",
+      "sha256": "1e9015c9f651709953238e745a2b6a148c20a4be83451c3073f8fe4409a4c20f",
+      "bytes": 6089
+    },
+    {
+      "path": "UI_REFRESH_NOTES.md",
+      "sha256": "e6f71e228640d5cf27e2d7b3cfd836cd5653641af8ea0b924b3a7d342bb7ab57",
+      "bytes": 1377
+    },
+    {
+      "path": "V16_CHECKPOINT_07_VALIDATION_REPORT.md",
+      "sha256": "d8cb09a86b43af283cd4f20fda8b9037f230af4660c4dd87ff1b0256ff0f825e",
+      "bytes": 2228
+    },
+    {
+      "path": "V16_DEPLOYMENT_AND_LOCAL_TESTING.md",
+      "sha256": "8d1b6be7ff9290b29ed5212501ed99f71623a0aed013d33ca35801a79ce367ee",
+      "bytes": 3386
+    },
+    {
+      "path": "V16_IMPLEMENTATION_STATUS.md",
+      "sha256": "0818e901cc036b5bca8d0806bfc563a663b348cd249626aa449ecd8967ba5710",
+      "bytes": 21091
+    },
+    {
+      "path": "V16_NEXT_MIGRATION_PLAN.md",
+      "sha256": "658ff5b19ba5c90174f45b3db012a8b8ceb776f426d42da977bad91815039279",
+      "bytes": 2402
+    },
+    {
+      "path": "V16_PRODUCTION_READINESS.md",
+      "sha256": "59b96b6d9691755b5f537e394f2333da93e66dfafa4c546aea23e159d5aa0b6f",
+      "bytes": 2340
+    },
+    {
+      "path": "V16_RC2_RELEASE_NOTES.md",
+      "sha256": "f13f3c541ba191f8b5bee93ebfe2daa78745a71a3c4ff2b510b162f8f8a5160b",
+      "bytes": 1531
+    },
+    {
+      "path": "V16_TO_V17_IMPLEMENTATION_CHECKPOINT.md",
+      "sha256": "5e84150a7af8446b956397a2f84d309381b3b5a16dfacfe288ed7c7ef7ef4ece",
+      "bytes": 3936
+    },
+    {
+      "path": "V17_RC2_REMEDIATION_REPORT.md",
+      "sha256": "a2a029e62be55d72b2c9dd6e4fa48049e91018b09edb937ccc5af684ce1c3e46",
+      "bytes": 7960
+    },
+    {
+      "path": "V17_RC2_REMEDIATION_STATUS.md",
+      "sha256": "3eb24f9c3f17169d94594aaf5fc5db6cf845ea811b4d020177a6c8b21d57f510",
+      "bytes": 2391
+    },
+    {
+      "path": "VARDINAL_17_1_GLOBAL_INTELLIGENCE_RELEASE_NOTES.md",
+      "sha256": "85964afbf24e1c3bd050ae3bc019d6928c9edac44130122f52fb82db8f03055e",
+      "bytes": 2440
+    },
+    {
+      "path": "VARDINAL_17_1_GLOBAL_INTELLIGENCE_STATUS.md",
+      "sha256": "d6a1bfc36b542ff53a92fd6f0e2956c6ab3b6f8fb72ca2a2b7d38c89acbd88bf",
+      "bytes": 1228
+    },
+    {
+      "path": "VARDINAL_17_2_GLOBAL_INTELLIGENCE_RELEASE_NOTES.md",
+      "sha256": "63b17f03645a73e21ef06e07bccd0b8c3703c7038739f4e7ceca0f9f4d280b03",
+      "bytes": 3359
+    },
+    {
+      "path": "VARDINAL_17_2_GLOBAL_INTELLIGENCE_STATUS.md",
+      "sha256": "cdf1f6a1fe3c5a17b899a28c68054180abc12ba66677d73d1500f7a6bf9faf3c",
+      "bytes": 1228
+    },
+    {
+      "path": "VARDINAL_17_3_ENGINEERING_EXCELLENCE_RELEASE_NOTES.md",
+      "sha256": "2fc3e13d6d6cfd0a61dde48431733b3dcf3c3e31c93333fb10ac5ccbd7f2acca",
+      "bytes": 1137
+    },
+    {
+      "path": "VARDINAL_17_3_ENGINEERING_EXCELLENCE_STATUS.md",
+      "sha256": "05b214de8f61e5e1213ded09d5cef728e0fa8c241aa3cabc7f7ee91a0897eb50",
+      "bytes": 2608
+    },
+    {
+      "path": "VARDINAL_PRODUCT_COMPLETION_RC1.md",
+      "sha256": "0265b805043e30827f8a1c82310d13fe107332679d3767bbfbc21b0302db66d2",
+      "bytes": 5201
+    },
+    {
+      "path": "VARDINAL_PRODUCT_COMPLETION_STATUS.md",
+      "sha256": "d0d0f7b83ca5366f1a4e37a31c1f073b10dda515863e6a4f26f865b9a23c132e",
+      "bytes": 1753
+    },
+    {
+      "path": "VARDINAL_V18_1_VISUAL_POLISH_RELEASE_NOTES.md",
+      "sha256": "11defffdd9774b6954638fd730e8cb8cd38a56ec2e45fd53c8b1e6e0232b2da5",
+      "bytes": 1694
+    },
+    {
+      "path": "VARDINAL_V18_1_VISUAL_POLISH_STATUS.md",
+      "sha256": "d044bd094dbc21e71ebc81b4c1b8f5c7eeac7bdc514ff3a3b64b2c3765206c6e",
+      "bytes": 763
+    },
+    {
+      "path": "VARDINAL_V18_PLATFORM_ARCHITECTURE_RELEASE_NOTES.md",
+      "sha256": "c3ec1dba45fcb290399381e4b244366f9a7b57f03de6ef32eda486254dcc0b1a",
+      "bytes": 3335
+    },
+    {
+      "path": "VARDINAL_V18_PLATFORM_ARCHITECTURE_STATUS.md",
+      "sha256": "e0dfd3e125098959a24cb5adc0c46587058b10ce3b72a482826ba06b3bba3b0e",
+      "bytes": 1324
+    },
+    {
+      "path": "VARDINAL_V19_PRODUCT_INTEGRITY_INTELLIGENCE_MATURITY_RELEASE_NOTES.md",
+      "sha256": "4a3ecf9c590ca70c46aef9ae1b6f4e1c0bc98b5dd2b35e04e6b734502a8de170",
+      "bytes": 3625
+    },
+    {
+      "path": "VARDINAL_V19_PRODUCT_INTEGRITY_INTELLIGENCE_MATURITY_STATUS.md",
+      "sha256": "60666024163d5fa410dcd2d9fa712c20545ec98cd6281195a73ea43877f2f0ed",
+      "bytes": 2150
+    },
+    {
+      "path": "VARDINAL_V20_GLOBAL_SOURCE_NETWORK_RELEASE_NOTES.md",
+      "sha256": "a6bb8a644d7568542a825a332299d4a60a53f4956df64d0bb3f522433698652f",
+      "bytes": 1792
+    },
+    {
+      "path": "VARDINAL_V20_GLOBAL_SOURCE_NETWORK_STATUS.md",
+      "sha256": "1e489f87ee660ec360175acf05cee4780fdb325e88fc65d296227d27468c226d",
+      "bytes": 1785
+    },
+    {
+      "path": "VARDINAL_V21_1_0_RELEASE_NOTES.md",
+      "sha256": "0079308bb28b98617ff05de40c5c4773c4ff739c044e0626d6e6b8891c1c8d49",
+      "bytes": 3303
+    },
+    {
+      "path": "VARDINAL_V21_1_0_VALIDATION.md",
+      "sha256": "12edd2d9403e0e63637bfd91288b1769b26aa956d96fa0606c4fe76b920b09ea",
+      "bytes": 1171
+    },
+    {
+      "path": "VARDINAL_V21_2_0_PROVIDER_ACCEPTANCE.json",
+      "sha256": "900c3644c4e06e8df97be6e6643c67efdd058ba3187476df3eb8dee6e9b5f8ac",
+      "bytes": 2106
+    },
+    {
+      "path": "VARDINAL_V21_2_0_RELEASE_NOTES.md",
+      "sha256": "289f6f3c5622086dee6fc1f05fb510228d53613157315a4bfe68afb71d10a573",
+      "bytes": 5582
+    },
+    {
+      "path": "VARDINAL_V21_2_0_VALIDATION.md",
+      "sha256": "2a345f4efd8dcc206390edd9c3e2e05d277c6eabf57848a15046e10721fd0d77",
+      "bytes": 1081
+    },
+    {
+      "path": "VARDINAL_V21_3_0_NAVIGATION_RELEASE_NOTES.md",
+      "sha256": "5eb1509b83ca2e8dad9ce0a6e298c831587d08a2391ba8ec781d3ae1cc282a9b",
+      "bytes": 2940
+    },
+    {
+      "path": "VARDINAL_V21_3_0_NAVIGATION_STATUS.md",
+      "sha256": "38a077653d769180cfbbfb012e45ac68f3094da04a672f3975b40c1aeb9a1e51",
+      "bytes": 791
+    },
+    {
+      "path": "VARDINAL_V21_3_0_NAVIGATION_VALIDATION.md",
+      "sha256": "5280d2b797a76fc80caeaaa93f0cc02c585c820a15dca53b9e43f9c269d09c42",
+      "bytes": 1699
+    },
+    {
+      "path": "VARDINAL_V21_4_0_EDITORIAL_WORKSPACE_RELEASE_NOTES.md",
+      "sha256": "7f3f9e7c6fe33c604545f564df1c91f98ab975fc2890247ef8774f1692b323e1",
+      "bytes": 3678
+    },
+    {
+      "path": "VARDINAL_V21_4_0_EDITORIAL_WORKSPACE_STATUS.md",
+      "sha256": "3ad7dc713117d1c018d851a39bcebc1285275c06315cf338a1f0125882cdef95",
+      "bytes": 1134
+    },
+    {
+      "path": "VARDINAL_V21_4_0_VALIDATION.md",
+      "sha256": "f6f9ee713309a2b5c850cb4d73aad95b4b91505658180421b086ee0a1899c826",
+      "bytes": 1948
+    },
+    {
+      "path": "VARDINAL_V21_5_0_BRAND_IDENTITY_RELEASE_NOTES.md",
+      "sha256": "831fb6ae5fbc7e2d97319f814d38a93f14eb04c96fa9334ba631ddf19c5c8ac2",
+      "bytes": 1413
+    },
+    {
+      "path": "VARDINAL_V21_5_0_VALIDATION.md",
+      "sha256": "ab86ecd3cbfb0b4c7ba4e897d72c739464ac40f15657effdcea4248887cd3a62",
+      "bytes": 821
+    },
+    {
+      "path": "VARDINAL_V21_6_0_RELEASE_NOTES.md",
+      "sha256": "c1526efd1f4765fe3eeffb911549d9a22f61d4ea2a46afdadaa5e2f562ec4ada",
+      "bytes": 981
+    },
+    {
+      "path": "VARDINAL_V21_6_0_VALIDATION.md",
+      "sha256": "f388993605d10594edb15d745b8be94a200869398ebe302f3b6248db13ba6f01",
+      "bytes": 848
+    },
+    {
+      "path": "VARDINAL_V21_GLOBAL_COVERAGE_OPERATIONS_RELEASE_NOTES.md",
+      "sha256": "5ea66768bb62a13b3af5d87c1f656bcf1a747e6473e26350f516ab37e3b17652",
+      "bytes": 5231
+    },
+    {
+      "path": "VARDINAL_V21_GLOBAL_COVERAGE_OPERATIONS_STATUS.md",
+      "sha256": "41763fe2fe3f01386965b671b08b3c4e8a1888b10767eb019233a6794ad48416",
+      "bytes": 2086
+    },
+    {
+      "path": "VARDINAL_V22_0_0_GLOBAL_ONBOARDING_DISCOVERY_RELEASE_NOTES.md",
+      "sha256": "7f4fdca9f677e385a5f9fc4da5934908e2e3226768804f50b2bdbffdf422cdc7",
+      "bytes": 2927
+    },
+    {
+      "path": "VARDINAL_V22_0_0_VALIDATION.md",
+      "sha256": "8d67ab11ec3d5b64fa6690597d63f82672113589fb5666efd97d19c7f3a68107",
+      "bytes": 1811
+    },
+    {
+      "path": "VARDINAL_V22_1_0_CANDIDATE_FIRST_WORKSPACE_RELEASE_NOTES.md",
+      "sha256": "82fbae4e843ce0c8d04b2de6ed35eea659d47edad5f58eb76938a1953f55b95c",
+      "bytes": 2759
+    },
+    {
+      "path": "VARDINAL_V22_1_0_VALIDATION.md",
+      "sha256": "dc582ef2a55a592c0b4a105993fe912a08eccb0ba5d8e1de6fa52062db790a8a",
+      "bytes": 1249
+    },
+    {
+      "path": "VARDINAL_V22_2_0_RELEASE_NOTES.md",
+      "sha256": "a8a4f76c23a8d10c56e454155f380d3646c6e3c6c9820363a35f392bc2ab657b",
+      "bytes": 1834
+    },
+    {
+      "path": "VARDINAL_V22_2_0_VALIDATION.md",
+      "sha256": "81204f85c5563b54315e0bc64bff2bff4aafd156644cd46252adf0cdbe123175",
+      "bytes": 1048
+    },
+    {
+      "path": "VARDINAL_V22_3_0_RELEASE_NOTES.md",
+      "sha256": "3a333d077b0d03c04359fb0d113fc279a19bb71f6343f38a51f150ad217112bd",
+      "bytes": 1657
+    },
+    {
+      "path": "VARDINAL_V22_3_0_VALIDATION.md",
+      "sha256": "b264ddf38b823d821e6b645163ff7233d91b1e664ebee9231944c87a362087e7",
+      "bytes": 2245
+    },
+    {
+      "path": "VARDINAL_V22_4_0_CANDIDATE_WORKFLOW_CHANGELOG.md",
+      "sha256": "e8a35e97d0a8032409fe03b797a4325ec68271c92a5eb0694a0b877b4b1fecff",
+      "bytes": 556
+    },
+    {
+      "path": "VARDINAL_V22_4_0_CANDIDATE_WORKFLOW_RELEASE_NOTES.md",
+      "sha256": "d64a058dd7887e2b978c64aa08f67fd6b08bdea9a50b04ac5b5bc992814daba5",
+      "bytes": 1510
+    },
+    {
+      "path": "VARDINAL_V22_4_0_VALIDATION.md",
+      "sha256": "b3a38f7b9e696401cad524dad35278c883c5226dda4f34f0578561927ebd1c1d",
+      "bytes": 1796
+    },
+    {
+      "path": "VARDINAL_V22_5_0_DISCOVERY_INTELLIGENCE_RELEASE_NOTES.md",
+      "sha256": "2641e8cd3c36c579f67396e5d59e1e51f899f1cc1b52e20a1ee55f92867227bb",
+      "bytes": 3250
+    },
+    {
+      "path": "VARDINAL_V22_5_0_VALIDATION.md",
+      "sha256": "98c83d854dd9d698e0f4285d837a9dd97be30fa0e48479e19e2dc5574d1c1746",
+      "bytes": 638
+    },
+    {
+      "path": "VARDINAL_V22_6_0_GLOBAL_COMPANY_INTELLIGENCE_RELEASE_NOTES.md",
+      "sha256": "dee8d3d171903717b6744e45ea19c275744480f49e858eabeccfa02100bb9843",
+      "bytes": 2965
+    },
+    {
+      "path": "VARDINAL_V22_6_0_VALIDATION.md",
+      "sha256": "ef9f2d105973261db4c278d596d822f8eb13ec4827c602b7a4537e9c5244f575",
+      "bytes": 499
+    },
+    {
+      "path": "VARDINAL_V22_7_0_GLOBAL_DISCOVERY_OPERATIONS_RELEASE_NOTES.md",
+      "sha256": "df04c187bdfe820febffd771a81840d8fbf733c656fb8c964390d4c1133036a5",
+      "bytes": 2111
+    },
+    {
+      "path": "VARDINAL_V22_7_0_VALIDATION.md",
+      "sha256": "104023a7ef7ebff405fa7def487ec5a602bb98cc83a775eb06d978b7ce47469a",
+      "bytes": 1311
+    },
+    {
+      "path": "VARDINAL_V22_8_0_OPPORTUNITY_SHARING_RELEASE_NOTES.md",
+      "sha256": "1e55b1c1ae7ed7bd93a8f56241225e4a13152b6912c153956f9363b92f2e7895",
+      "bytes": 3386
+    },
+    {
+      "path": "VARDINAL_V22_8_0_VALIDATION.md",
+      "sha256": "2ce46d1c5987636fdd2ef60e14f75d09788fafdb5c383ce3dffc0fd8a77b0b07",
+      "bytes": 2643
+    },
+    {
+      "path": "VERSION",
+      "sha256": "e87e93abe8d0a805bf47ec61bf81c6c0bf6b07e9c4332880cadaabcf9411c9f8",
+      "bytes": 7
+    },
+    {
+      "path": "app/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "app/ai_classifier.py",
+      "sha256": "29a9022530c3277d954632efbf2b7b28b800aecf1dc5720872044903b77df745",
+      "bytes": 6462
+    },
+    {
+      "path": "app/application_channels.py",
+      "sha256": "c131ce4ed9d9add718a3a3f7881819633f858d5f7eccf722d91a5e1f5717a117",
+      "bytes": 3408
+    },
+    {
+      "path": "app/assets.py",
+      "sha256": "f1e09d00e35bbea5a32e6936fd9bfce9a66a02cf6bfc0c37f8157aaa8fb67529",
+      "bytes": 1297
+    },
+    {
+      "path": "app/auth_api.py",
+      "sha256": "ec2e5b08e7ecc086c74d3c999d413a9c1b6790faee436f05a39372f73d732249",
+      "bytes": 8726
+    },
+    {
+      "path": "app/browser_assistant.py",
+      "sha256": "6ac5c9ca5075debe7cc90d71de96a644eb9e6392d0df63c35818f4080e4d5f74",
+      "bytes": 17917
+    },
+    {
+      "path": "app/candidate_domains_api.py",
+      "sha256": "ab4b93294957ece49ed0d7d59f403f1e494dad0c69c8fd6d5ee8d5ca6d2f14c0",
+      "bytes": 3297
+    },
+    {
+      "path": "app/candidate_profile.py",
+      "sha256": "dc105eac339279736cba39973fc939f3a95bc40f27830de159ee63fd3c5b339d",
+      "bytes": 8285
+    },
+    {
+      "path": "app/cloudinary_storage.py",
+      "sha256": "17cf79aec191626f0097784d2587e043df2aef775ecb9a71d41f86d527223a34",
+      "bytes": 3783
+    },
+    {
+      "path": "app/coherence.py",
+      "sha256": "89eac0078b2126a930829e424ec08fb5c33eabf1c104b5154c3bc8e36f4efd25",
+      "bytes": 17115
+    },
+    {
+      "path": "app/company_intelligence.py",
+      "sha256": "098fadf5f17f5f686fee0516b903bd093b8eb0f4755ecdfbf896f5abb0106c99",
+      "bytes": 6689
+    },
+    {
+      "path": "app/company_site_discovery.py",
+      "sha256": "266369f97c20123d2eee7f8384440e214075e41093c6a47d265f252dd1c37d6e",
+      "bytes": 4584
+    },
+    {
+      "path": "app/compensation.py",
+      "sha256": "ad70ea672fc7fb11961dee685b3101482e11eec180ec80ac54f6c177299d271e",
+      "bytes": 5586
+    },
+    {
+      "path": "app/config.py",
+      "sha256": "3f1731f28e979e9cbc15d88ba47fd7cad36242a59fde82e6a4de697554e748a9",
+      "bytes": 1909
+    },
+    {
+      "path": "app/database.py",
+      "sha256": "9846375ae7d6b77dd4729bdea6994c3bc9ff5db3f80dd3e8132ada4ad39353fd",
+      "bytes": 1837
+    },
+    {
+      "path": "app/discovery_intelligence.py",
+      "sha256": "e4ba581ecf49197cc6cd61b4e73f3328fb8500e18d639a7c65573d5a7d972d64",
+      "bytes": 8538
+    },
+    {
+      "path": "app/evidence_service.py",
+      "sha256": "de488f5da4b587746b021bb1fb239d1ffa9e17f730cd12e3a6117cee53bcf521",
+      "bytes": 6236
+    },
+    {
+      "path": "app/evidence_storage.py",
+      "sha256": "5ca5ebf468f6e545db38eb8c5bd3252cefd6b0c6ed40d6e7cbec58519fe5c5c8",
+      "bytes": 2781
+    },
+    {
+      "path": "app/firebase_runtime.py",
+      "sha256": "46b7007adc53199632abb7c8f36f8dae8c8d7b0ce020b4c1be7598766f575294",
+      "bytes": 1920
+    },
+    {
+      "path": "app/firebase_sync.py",
+      "sha256": "513b34e6977814d008492a908f36feab7a28114fa071d4ad87d65cca326e5307",
+      "bytes": 710
+    },
+    {
+      "path": "app/firestore_candidate_domains.py",
+      "sha256": "aa29415d9bcafb0f6b94b1e3f49e9da89880da54c25fc08af0246c84a41df474",
+      "bytes": 11370
+    },
+    {
+      "path": "app/firestore_database.py",
+      "sha256": "4dff3d8a77d23d5aae350805dd15c7a7bf6efdc84ba60da4c7d301d7ad10b55a",
+      "bytes": 12074
+    },
+    {
+      "path": "app/firestore_discovery.py",
+      "sha256": "fae929ac2c7995453c7ad089004a413e1498b3e3c7a732903aa2c6bcb597e763",
+      "bytes": 18296
+    },
+    {
+      "path": "app/firestore_repositories.py",
+      "sha256": "c65a6224d79fca796b7c668f98730aea27e89f59ae8ff99830538319c67fb04e",
+      "bytes": 15396
+    },
+    {
+      "path": "app/firestore_shared.py",
+      "sha256": "c64efeb0fd531ca7f7fa91d783d51ca085efb9f8d791cf0b953e59528e4ab57c",
+      "bytes": 15500
+    },
+    {
+      "path": "app/generator.py",
+      "sha256": "166c1e51dfc2981b1114179cbb69af9e3a1936f30fed62a94d2bf970cf929f8e",
+      "bytes": 16311
+    },
+    {
+      "path": "app/global_market.py",
+      "sha256": "641ac24bb1bdf0186d1c62422b1879466e89aca47a6f798f68fe42a198141b12",
+      "bytes": 5284
+    },
+    {
+      "path": "app/global_source_registry.py",
+      "sha256": "3c86521926dd8257b945d841158faa653cd17513ba42cd86f341751de4a13e34",
+      "bytes": 9869
+    },
+    {
+      "path": "app/globalization.py",
+      "sha256": "0f6470514e090469598a57e2a2d7f5d002c290f7ad57082ac4e869b70ba6b7a9",
+      "bytes": 6324
+    },
+    {
+      "path": "app/gmail_service.py",
+      "sha256": "bfcf78f9c1edf010b7d1ef2bc2aab033dc7c867b43f1599739a7925053ee2e21",
+      "bytes": 7051
+    },
+    {
+      "path": "app/integrity.py",
+      "sha256": "6c01ac72df4dc69c2867242d459b3b6c4dc7a6bd4aba9846d88903e44d0d143b",
+      "bytes": 33599
+    },
+    {
+      "path": "app/intelligence_engine.py",
+      "sha256": "881ca7a47bd4a5f53ad34a95c9216995b8e04e18d779cea944b095b0440e8610",
+      "bytes": 5341
+    },
+    {
+      "path": "app/main.py",
+      "sha256": "5f32c736029230ae8f3a52f4b4397c17a0a49faccd08750b3becfd730bb42c70",
+      "bytes": 123336
+    },
+    {
+      "path": "app/models.py",
+      "sha256": "00e4aa72e73b0d552344c4139d80732bb5229ec49c7b93e12119b0c50bf15947",
+      "bytes": 28511
+    },
+    {
+      "path": "app/opportunity_taxonomy.py",
+      "sha256": "4841fb4c11ef3fd063a139eba4c7dd79dfe8e3aa29dcff31b7081a8cdb4e51b8",
+      "bytes": 294
+    },
+    {
+      "path": "app/orchestration.py",
+      "sha256": "426fb6ffbab2d4ec25f499cc37dd1dbaaed77776459c51adf8a3e9a75ef92252",
+      "bytes": 7641
+    },
+    {
+      "path": "app/preferences.py",
+      "sha256": "2e22ba17602cf0b1794d98446503e396a7c45f5ad4ecab8dbdbb68f229523acb",
+      "bytes": 1993
+    },
+    {
+      "path": "app/profile.py",
+      "sha256": "787fd02f6ec271044a840d97c9c317bca002a96d4932449f81f6725ca43b71a7",
+      "bytes": 1421
+    },
+    {
+      "path": "app/region_intelligence.py",
+      "sha256": "a0b54870d2c605c83980a911c63a09b94827d5056a61428da4550f84566105c4",
+      "bytes": 4852
+    },
+    {
+      "path": "app/regional_identity.py",
+      "sha256": "299df1d4afda32f1f1e99713e7454b2cd17ffbdd50762ded6dd9ebbdd6cd8a5e",
+      "bytes": 2800
+    },
+    {
+      "path": "app/scoring.py",
+      "sha256": "ae89034d60fdfcc76dcdb8a0768cfd57fcb9b3d7ed42c0bfd94f7a4a6aeb2538",
+      "bytes": 15507
+    },
+    {
+      "path": "app/shared_api.py",
+      "sha256": "0a81dc93cfdeace8cfd037bbb37885ab73c555e0476b68a63f99cd0886623961",
+      "bytes": 29741
+    },
+    {
+      "path": "app/source_operations.py",
+      "sha256": "5f39bf1a65e3aaf180920a95117b52f479754296010efe7e361b1aa066b5e304",
+      "bytes": 6930
+    },
+    {
+      "path": "app/sources.py",
+      "sha256": "f5b8e25e9252e403269e745cc57ca00c438335453a170e76a13686fb9c25c96e",
+      "bytes": 67730
+    },
+    {
+      "path": "app/static/android-chrome-192x192.png",
+      "sha256": "3c6abaabbc83c71b2d3c7831d8d7740c50b2cc00cdba47cb63169b0008478269",
+      "bytes": 4331
+    },
+    {
+      "path": "app/static/android-chrome-512x512.png",
+      "sha256": "b3d78432bcf8e4598d992d6267a51b2f540285d98be254b3c05071e2fff4b6f5",
+      "bytes": 12859
+    },
+    {
+      "path": "app/static/android-chrome-maskable-512x512.png",
+      "sha256": "3a5068311bcad12a73290738a37fb38c1acf2dc0c7a893cd24e08112a8023039",
+      "bytes": 10532
+    },
+    {
+      "path": "app/static/apple-touch-icon.png",
+      "sha256": "869aded6edfa1e775fc1d22a3f7a56a22e2b055a32614d57cc30cec41deadeba",
+      "bytes": 3968
+    },
+    {
+      "path": "app/static/design-system.css",
+      "sha256": "317e8eedd76bfcaf3598bfd6247aca1f0cf95c0633f625035106272d4b906afe",
+      "bytes": 3466
+    },
+    {
+      "path": "app/static/design-system.js",
+      "sha256": "7898516f0dbfe32c22383bcf552eaf3bee07d488085f012ac3ab3d797be2dc62",
+      "bytes": 1152
+    },
+    {
+      "path": "app/static/favicon-16x16.png",
+      "sha256": "524c4ec409cc37ec7fb01df975b8e39308d9c7e1e1e7bac9649734c46e9df56b",
+      "bytes": 426
+    },
+    {
+      "path": "app/static/favicon-32x32.png",
+      "sha256": "97d6c95040299c47c1848ea2224ac1dffaabdf85d68d487153183562c680b114",
+      "bytes": 784
+    },
+    {
+      "path": "app/static/favicon-48x48.png",
+      "sha256": "861a893208223bce2c47f10ae166955a41a78308ef0c354c6b7b9beb916c0220",
+      "bytes": 1094
+    },
+    {
+      "path": "app/static/favicon.ico",
+      "sha256": "74599378176b2d976c3c32423fa1bd99956ff24a6ba8d685f7023255f64c64b4",
+      "bytes": 4069
+    },
+    {
+      "path": "app/static/favicon.svg",
+      "sha256": "65f9d857a923833f127533a5d63b7411bf4c50241f6c1a248ae1a9f0556ad271",
+      "bytes": 414
+    },
+    {
+      "path": "app/static/intelligence.css",
+      "sha256": "ba3fb1cad85af0aa5ba8f6a3d99d3cc23c2dbc595a9733e42da7e715925ae160",
+      "bytes": 19426
+    },
+    {
+      "path": "app/static/landing.html",
+      "sha256": "784e3505a9bb68b5e1046d2804807a25b7934a4755f6d1ceeb5cdead10975bd5",
+      "bytes": 16633
+    },
+    {
+      "path": "app/static/monochrome.css",
+      "sha256": "5e71fd858ea103304c4f8971438b6941096d034699da900d2725b5779116426e",
+      "bytes": 2337
+    },
+    {
+      "path": "app/static/site.webmanifest",
+      "sha256": "6173b42c6e18e13d77e1069562402f02582caf77fc216786e24f6938608b5ce2",
+      "bytes": 698
+    },
+    {
+      "path": "app/static/style.css",
+      "sha256": "1af837dcf429bef81e7d20d08f270619205351d57a5de449b3be532bcc70280a",
+      "bytes": 13390
+    },
+    {
+      "path": "app/static/ui_refresh.css",
+      "sha256": "d287fc7f4d08c4c57f0251ace46fc5d73003ca60b5f987c3d7b1b28f27013cf7",
+      "bytes": 12692
+    },
+    {
+      "path": "app/static/v16_workspace.html",
+      "sha256": "7e057fb0b3362808f4c7b49da812b8100fb7a4fd9e73261d974ea91f24c3921a",
+      "bytes": 97719
+    },
+    {
+      "path": "app/static/v18-visual-polish.css",
+      "sha256": "402abecf8f9b38f5ef92b3dfdf79f2728ef00f1cc8dbc7d044968e82f639f9a5",
+      "bytes": 12048
+    },
+    {
+      "path": "app/static/v21-2-architectural.css",
+      "sha256": "33547841c230612c5172dc3c88c82d4b61f4685e403c3524e66e6dbcb1075821",
+      "bytes": 7537
+    },
+    {
+      "path": "app/static/vardinal-mark.svg",
+      "sha256": "fc2614e5d25f270b923e9e1aaa0f3e484da3164be9b5fcb6106563a4462d66fe",
+      "bytes": 452
+    },
+    {
+      "path": "app/static/vardinal-social-preview.png",
+      "sha256": "0bd09ed530ab3b74f5640ef9f2cc0571f370911b0dc46e15d05028a5e848bad6",
+      "bytes": 25558
+    },
+    {
+      "path": "app/static/workspace.css",
+      "sha256": "bab56c76031047516303a0e1dfa76ddb106e4755cde3763e60f39e727ee183a5",
+      "bytes": 23793
+    },
+    {
+      "path": "app/templates/auth.html",
+      "sha256": "7027a37dbfd2beb482dc98229373fdf3fb4ebafc5064b9f157c908b980824f39",
+      "bytes": 12093
+    },
+    {
+      "path": "app/templates/candidate_profile.html",
+      "sha256": "18a9046631646f539069140012bc21b25b09f94284ddc9c60ab13bed12d45a1d",
+      "bytes": 21164
+    },
+    {
+      "path": "app/templates/career_records.html",
+      "sha256": "ea4f5067f732faa86acb81c36daddcc0749185be9fdb7525ff84401ef8de4963",
+      "bytes": 1366
+    },
+    {
+      "path": "app/templates/dashboard.html",
+      "sha256": "03ccec11bc9b3b82d6b37759d06268681a1e4880a3f66398b6b0b006728a1528",
+      "bytes": 16553
+    },
+    {
+      "path": "app/templates/gmail.html",
+      "sha256": "09066f6b0a4570957382cf065bf7a05a19e7ff3918284221a08381cd3178c311",
+      "bytes": 4386
+    },
+    {
+      "path": "app/templates/integrations.html",
+      "sha256": "8baa6c5e8f349462acfe98ad49c453d0b5a4dc5055fca890171ddc3ff23d276f",
+      "bytes": 1627
+    },
+    {
+      "path": "app/templates/job.html",
+      "sha256": "e02ef68babd26b8235c8588b59f8a9318a3aee05d9f6b7f577eaed1b1fe1575b",
+      "bytes": 37508
+    },
+    {
+      "path": "app/templates/onboarding.html",
+      "sha256": "2ade1e7c94266f75bc78638ebadb64b8333cf20082d0cf853c50fe80f074d450",
+      "bytes": 8075
+    },
+    {
+      "path": "app/templates/opportunities.html",
+      "sha256": "26d2b43dbf0ebacb113dfc750359b946657b9d3f23f4824fc1a62a147bb24c50",
+      "bytes": 6962
+    },
+    {
+      "path": "app/templates/profile_evolution.html",
+      "sha256": "c57f4878abde4d886e93691aeb3b148f47e192fbcec3f8ed8d6b1df65a95c05b",
+      "bytes": 2753
+    },
+    {
+      "path": "app/templates/settings.html",
+      "sha256": "e41be908ee82103bb0395de201e9d6753e6bedadfb12e8a08e2ab4d1fa6b04bb",
+      "bytes": 14648
+    },
+    {
+      "path": "app/templates/settings_aux.html",
+      "sha256": "e5c417c795e448ddf09daf3a0940e14ff80a46aa79828faa94a004bea8dabd89",
+      "bytes": 1387
+    },
+    {
+      "path": "app/upload_security.py",
+      "sha256": "71e47ab0d4a2eb7c2c98bb66664780e1fbd82c4abd94e9d318a7f1d8fbf3b51c",
+      "bytes": 3434
+    },
+    {
+      "path": "app/v16_app.py",
+      "sha256": "66db19764b2cff68e6c5103c258071037c4cdf4be97eca82cbfd8a6837fbc903",
+      "bytes": 53702
+    },
+    {
+      "path": "app/v16_evolution_api.py",
+      "sha256": "1a1bbb6a98fa63ece25e867f7ddd16157dc2d66b1affd9f05986d50c00fc73cd",
+      "bytes": 23021
+    },
+    {
+      "path": "app/v16_maintenance.py",
+      "sha256": "3c95d12832da1be2c7c1e9b23990b25cfcab307ebfa6b35f3e1bf0b43e3d284d",
+      "bytes": 10850
+    },
+    {
+      "path": "app/v16_worker.py",
+      "sha256": "a7ac4de5a077c2a0542fab62b45b2c73149a5e74754f8a266caf4e9f7b7df689",
+      "bytes": 2490
+    },
+    {
+      "path": "app/v16_workflows_api.py",
+      "sha256": "e39d327e5ca620c1291bf17085c90e5559b8526bf32efdafd0ac01fa35a14177",
+      "bytes": 26840
+    },
+    {
+      "path": "app/worker.py",
+      "sha256": "e507bf27a9df52a55407a66b6e308af4ccadb05c16d76ddc08718fafe11dfb51",
+      "bytes": 1880
+    },
+    {
+      "path": "app/workspace_api.py",
+      "sha256": "ccc5296dd676d3b09c1ad61bbee3f65d0a57bf7db21aeacd27e13822fdb918d8",
+      "bytes": 9706
+    },
+    {
+      "path": "deploy/ingress-security.md",
+      "sha256": "9c36a72d11b13d9ec9ebe887d4329fc5d0b4670d3cb8c5eefe1874d345776207",
+      "bytes": 1424
+    },
+    {
+      "path": "deploy/nginx-oi.conf",
+      "sha256": "0ca926ccb8779841c8f1c83a879c5b6c82c907ede40a20b17ab877d7cc0b3346",
+      "bytes": 758
+    },
+    {
+      "path": "firebase/firestore.indexes.json",
+      "sha256": "6742255415c36daf631b52f233039190af819205cc41fa58d07dd7d9e180c2b9",
+      "bytes": 44
+    },
+    {
+      "path": "firebase/firestore.rules",
+      "sha256": "d9ce36db4d53bed915f909f64cbef78d1d42f32017430c9b0ca5d8eb88cb63fc",
+      "bytes": 393
+    },
+    {
+      "path": "firebase.json",
+      "sha256": "c0b3059d58392e5a45625233b1cb39e51122a6d6579649db5b2ef9ec6515bb6b",
+      "bytes": 241
+    },
+    {
+      "path": "firestore.indexes.json",
+      "sha256": "1144872fe25052bb8c8ffc8bac255ea0cdd617d188e93cc02712c18ceaa86cda",
+      "bytes": 2510
+    },
+    {
+      "path": "firestore.rules",
+      "sha256": "1ff54e9d6cda0725ff622186886576eee1de1245bac668ba7014ef83363d60b1",
+      "bytes": 1026
+    },
+    {
+      "path": "railway-v16.toml",
+      "sha256": "49b07494979812f083ac94d58899ff20436c0204c09a265b8814a6be1df57ec1",
+      "bytes": 167
+    },
+    {
+      "path": "railway.toml",
+      "sha256": "49b07494979812f083ac94d58899ff20436c0204c09a265b8814a6be1df57ec1",
+      "bytes": 167
+    },
+    {
+      "path": "requirements-v16.txt",
+      "sha256": "9894e333f645236c5aa77e3fc9b48d73fe5ab8c5f48e17c8c091dbf17a4bbc26",
+      "bytes": 317
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "ccd5aeaa3b1d80c73c698743651918a8bd9cb42ad50cb978493f743833e1db2f",
+      "bytes": 449
+    },
+    {
+      "path": "run_tests_windows.bat",
+      "sha256": "2bae12f32035156f8a38e2fe31aea4966c1574093dc7b652b2a4ad5a2bf2538d",
+      "bytes": 204
+    },
+    {
+      "path": "scripts/generate_secrets.py",
+      "sha256": "f5c625774f3a8f458a7dfa8d1f40e4d63500d6def8b48eac159cda4112e3c01f",
+      "bytes": 375
+    },
+    {
+      "path": "scripts/migrate_relational_to_firestore.py",
+      "sha256": "e2e7444030d084bb8aadebc6d3c5afde8d74732ff780cd5e808366629b71b395",
+      "bytes": 2075
+    },
+    {
+      "path": "scripts/migrate_v13_to_v14.py",
+      "sha256": "d6cefce3603489bdd0b86939db5aa420d8ea7effa41009d9b839b5bc451a2371",
+      "bytes": 8695
+    },
+    {
+      "path": "scripts/migrate_v14_to_v15.py",
+      "sha256": "7dbfebfbda7ef89c8b949e92807d456ea0ceb9b703458b6a2bff1c3cc847c218",
+      "bytes": 9392
+    },
+    {
+      "path": "scripts/migrate_v154_evidence_assets.py",
+      "sha256": "e0946db5dd126a71fec0b723c5160c67a4a1461a4b05ecb6812d92d355e2512f",
+      "bytes": 5090
+    },
+    {
+      "path": "scripts/reconcile_v154_evidence_storage.py",
+      "sha256": "9d487a198d84eb1f217131bc6f7d0df02954ae84c588c2e5f752cf13f59951cb",
+      "bytes": 1934
+    },
+    {
+      "path": "scripts/v16_preflight.py",
+      "sha256": "46b2b633240b083a8201803982771eb49aaac8719bc3c1e238b8519d880d4a0f",
+      "bytes": 6879
+    },
+    {
+      "path": "scripts/v17_egress_proxy_conformance.py",
+      "sha256": "91669918f162d77e2bdd5178a14bd3d6b48cc9bbce29fdffb92773dc52cb9dad",
+      "bytes": 2337
+    },
+    {
+      "path": "scripts/v17_provider_canary.py",
+      "sha256": "1b7bf043d69c16b66585896829488eef6639742be137c610e35cfc7fa0f1d74f",
+      "bytes": 2398
+    },
+    {
+      "path": "scripts/vardinal_acceptance.py",
+      "sha256": "14089b14de5fcd4b86632ec24da12ff6194ddf59bc56656aa41e03b9411ab209",
+      "bytes": 8757
+    },
+    {
+      "path": "scripts/verify_release_package.py",
+      "sha256": "88cd980aa9d594b46e5e17da5539327172e72e74342ff5723cc3490f7d09bac9",
+      "bytes": 1455
+    },
+    {
+      "path": "start_unix.sh",
+      "sha256": "59905ed23ca3db7e9769c0e395ce6b32bc038400a50ef4fae4b8760b4f631ae1",
+      "bytes": 297
+    },
+    {
+      "path": "start_windows.bat",
+      "sha256": "e526f38752910daec6acb6455de5bbb86f0d2c3fc69f57a0056c73ba92a1b115",
+      "bytes": 625
+    },
+    {
+      "path": "tests/test_application_channels.py",
+      "sha256": "5f463cb686b74060e282c6d343b2b3b328ec4e2e99242a416f538290571e7d66",
+      "bytes": 1160
+    },
+    {
+      "path": "tests/test_candidate_profile.py",
+      "sha256": "e2a337581e1b75592211df02c0871d8222b88fb906335aba3a6634f76bd4b293",
+      "bytes": 577
+    },
+    {
+      "path": "tests/test_coherence.py",
+      "sha256": "cad643e5ed7566ef130de89d19721b7a93f4ddab4bd6687bd124aea633c70682",
+      "bytes": 24648
+    },
+    {
+      "path": "tests/test_company_intelligence_v226.py",
+      "sha256": "d934287f77c06370fae97a8c69a6b6aa74010a57a5481956072a0b11afbfeee4",
+      "bytes": 4857
+    },
+    {
+      "path": "tests/test_compensation.py",
+      "sha256": "e36e3f94716aa2ad83efda3b33bbf6710fcf62f9b21f35d88b5cc6721619afe6",
+      "bytes": 1282
+    },
+    {
+      "path": "tests/test_discovery_intelligence_v25.py",
+      "sha256": "926efb9b421b908e5393035f25c7c17bb72d77800b58f5bd6d1c84e51d9c06f1",
+      "bytes": 2709
+    },
+    {
+      "path": "tests/test_engineering_excellence.py",
+      "sha256": "5513ec06b2660e69a896e2694ee7b7115a0a2556b3b5da7fafd66109596959d0",
+      "bytes": 3627
+    },
+    {
+      "path": "tests/test_evidence_assets.py",
+      "sha256": "afc203062ff235e1320de5172b8ddac901251f4103c6da26d2e54d2e51641b55",
+      "bytes": 4453
+    },
+    {
+      "path": "tests/test_final_hardening.py",
+      "sha256": "1f3c428f8e48359eeb21cb94ef28b727418d7bba56479a4e78bc9700d0fb9b1a",
+      "bytes": 436
+    },
+    {
+      "path": "tests/test_firestore_backend.py",
+      "sha256": "a9943e1e58336af4de06a102872ed9892aac1368bc01f115e94c49b2311e6856",
+      "bytes": 2843
+    },
+    {
+      "path": "tests/test_firestore_candidate_domains.py",
+      "sha256": "1453afa936f98c1ec887ced5f0721f95592e7bd4d8624d66be579bb4b04fda40",
+      "bytes": 13374
+    },
+    {
+      "path": "tests/test_firestore_discovery.py",
+      "sha256": "3dcb46c1bd61e56717172c16cfb42884ccfcb26d9401eeac73ecb88ec61c62e4",
+      "bytes": 1570
+    },
+    {
+      "path": "tests/test_firestore_shared.py",
+      "sha256": "9e7bb4ca791e9e675ba0929b45010ea3cfcc2a9d9d28de5a1145115abe54ec93",
+      "bytes": 3248
+    },
+    {
+      "path": "tests/test_global_market_intelligence.py",
+      "sha256": "037270aac05c372d5bc68d81ae467dde759797042d26bfd850694969ca88c91a",
+      "bytes": 1947
+    },
+    {
+      "path": "tests/test_gmail_service.py",
+      "sha256": "16f5ebbdff4c1c2fab0870a2422756e1fbcb663ce081d64e9971b06e592b73ae",
+      "bytes": 1467
+    },
+    {
+      "path": "tests/test_integrity.py",
+      "sha256": "b20de7686a6a0c878b3c7107425451610a5a298fd03bd632a5fa5726ebe84f40",
+      "bytes": 18732
+    },
+    {
+      "path": "tests/test_integrity_routes.py",
+      "sha256": "9dba789c96b0f8043a9598a535fa0b425b062b1d52621e257b64f9772bd1fe02",
+      "bytes": 6991
+    },
+    {
+      "path": "tests/test_intelligence_engine_v172.py",
+      "sha256": "a8aad705e4fe1b72b52fcce6f95a2b47d0fd452c3bdbf73e3c50e1a2ede16845",
+      "bytes": 1560
+    },
+    {
+      "path": "tests/test_opportunity_types.py",
+      "sha256": "62bf45751efae6c54953cc799f0b20526ff82ff6748db48f3c122d1cf32acbb7",
+      "bytes": 1270
+    },
+    {
+      "path": "tests/test_orchestration.py",
+      "sha256": "90e28130f144c18c77d1a24b51298e49503fbce765690faed7620fa0cfb40d42",
+      "bytes": 1558
+    },
+    {
+      "path": "tests/test_regional_identity.py",
+      "sha256": "3273201681e66720b119613a9dd2c7392829c8df14dfc5ff567cc79eb118456f",
+      "bytes": 1781
+    },
+    {
+      "path": "tests/test_remediation_security.py",
+      "sha256": "8b7de725a09f0456da771a392ecb09e128fbe7111bdf651edef4e3c43ef36987",
+      "bytes": 1256
+    },
+    {
+      "path": "tests/test_sources.py",
+      "sha256": "e3eae1b50461684079e252b0483df305b425ed3838c3d3590f61f0ff7f06a6e1",
+      "bytes": 7949
+    },
+    {
+      "path": "tests/test_system.py",
+      "sha256": "38b501c7c40d90666757fe1588b0d8c77c243b12b0b66990d0a4de1acd1d72d6",
+      "bytes": 9275
+    },
+    {
+      "path": "tests/test_v16_evolution.py",
+      "sha256": "514bd31b4bd9278ec1c1d23ece1df659d0fb538a3954ab79eba19abdda85919e",
+      "bytes": 929
+    },
+    {
+      "path": "tests/test_v16_foundation.py",
+      "sha256": "4973df2d9129664fc6357b9aaedbb9e9a8d6f292e1534048b9746f71b3141f8c",
+      "bytes": 4952
+    },
+    {
+      "path": "tests/test_v16_standalone.py",
+      "sha256": "62e4500efef4c45a6907897a55c17de5dd2f92164009178cf2924a902dd218b9",
+      "bytes": 1050
+    },
+    {
+      "path": "tests/test_v17_integrity_remediation.py",
+      "sha256": "01c5f431e156d9d7afc0662ddd53100c434d276aafff0752b3de4f71050de10a",
+      "bytes": 8364
+    },
+    {
+      "path": "tests/test_vardinal_brand_assets.py",
+      "sha256": "a9c65808f7221df42488a1428a0228816801972e7f7696658abe603655bd4e79",
+      "bytes": 1545
+    },
+    {
+      "path": "tests/test_vardinal_global_intelligence.py",
+      "sha256": "cd9d6a04e42cb2728aaed80faa03d8ab52f81b29936ced7e872442dbf82668ee",
+      "bytes": 4084
+    },
+    {
+      "path": "tests/test_vardinal_global_onboarding_and_company_discovery.py",
+      "sha256": "6c4d8036a0d37c2715e54b27258421266857bb367bdc6eadf6af7c5e686fae78",
+      "bytes": 6482
+    },
+    {
+      "path": "tests/test_vardinal_v18_design_system.py",
+      "sha256": "8d27b4c7d149f088d4240b50c15fd3488b051b95e737975b37d4f810c23e09de",
+      "bytes": 4407
+    },
+    {
+      "path": "tests/test_vardinal_v19_maturity.py",
+      "sha256": "2db2649e8c55bd0bbb05c6b635cde49997e65f6f782f0d9aa75cad5be84e5c22",
+      "bytes": 1604
+    },
+    {
+      "path": "tests/test_vardinal_v20_source_integrations.py",
+      "sha256": "231f698dcd1ca999eba6f4637d737f13d37f0de272f466dbacf665c58acfd2a5",
+      "bytes": 5686
+    },
+    {
+      "path": "tests/test_vardinal_v21_2_reliability.py",
+      "sha256": "c7e65cf0a73c2a7da64d0163b937a18fe86e4cc5170e432925925f6fe943d217",
+      "bytes": 3571
+    },
+    {
+      "path": "tests/test_vardinal_v21_global_coverage_operations.py",
+      "sha256": "73604a6cc6b3b1fdcce0db0d877165a44e748dd09f8878b46c3ed213db0ab7d2",
+      "bytes": 3528
+    },
+    {
+      "path": "tests/test_vardinal_v223_release_acceptance.py",
+      "sha256": "48b5c0f3711420e4780a11d17c55ebf358ec1d1c224448ae48c3e151d655bfe2",
+      "bytes": 6448
+    },
+    {
+      "path": "tests/test_vardinal_v227_sharing_and_operations.py",
+      "sha256": "fae83c7151415aab759e49ee41eb3c62670493e0365f20bdc51d437b91b98dab",
+      "bytes": 1540
+    },
+    {
+      "path": "tests/test_vardinal_v228_sharing.py",
+      "sha256": "964128279258b7af1110b1c03056edd09f9aef4c68582419973d1f0f941a3825",
+      "bytes": 5919
+    }
+  ],
+  "exclusions": [
+    "runtime databases",
+    "environment secrets",
+    "Python bytecode and caches",
+    "local backups",
+    "browser profiles and candidate uploads"
+  ]
+}

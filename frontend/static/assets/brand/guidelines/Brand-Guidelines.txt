@@ -1,0 +1,57 @@
+VARDINAL — BRAND IDENTITY SYSTEM
+=================================
+
+MASTER ARTWORK
+The approved folded-paper compass artwork supplied by the founder is the sole source of truth.
+The original artwork is preserved unchanged in master/original-approved-artwork.png.
+No replacement symbol or geometric redesign has been introduced.
+
+IMPORTANT FORMAT NOTE
+The shaded folded-paper emblem is a raster artwork with subtle tonal modelling. The SVG emblem
+files embed the high-resolution transparent PNG so the approved shading and contours remain
+faithful in HTML and modern browsers. The SVG is an integration wrapper, not a mathematically
+redrawn vector path. For exact fidelity use the SVG or transparent PNG assets.
+
+CORE PALETTE
+Obsidian       #08080A
+Porcelain      #F5F5F2
+Silver         #C9C9C7
+Graphite       #28282B
+
+TYPOGRAPHY
+Primary wordmark / interface direction: Inter Display (or a close neutral grotesk fallback).
+Technical metadata: JetBrains Mono (fallback: system monospace).
+Wordmark artwork is supplied as PNG; the horizontal SVG uses live text for editable typography.
+If exact typography is required across machines, package and load the chosen licensed font.
+
+ASSET MAP
+master/      Original approved artwork and transparent master emblems.
+png/         Transparent emblem exports at 256, 512, 1024 and 2048 pixels.
+svg/         SVG emblem wrappers and horizontal wordmark.
+wordmark/    Horizontal and stacked wordmarks for dark and light surfaces.
+favicon/     PNG favicon sizes and favicon.ico.
+ios/         iOS app icon artwork at 180px and 1024px (square; let iOS apply corner masking).
+preview/     Brand identity overview image.
+guidelines/  This guide.
+
+HTML
+Use:
+<img src="/assets/vardinal-emblem-white.svg" alt="Vardinal" width="24" height="24">
+
+For dark surfaces use the white emblem. For light surfaces use:
+<img src="/assets/vardinal-emblem-black.svg" alt="Vardinal" width="24" height="24">
+
+FAVICON
+<link rel="icon" type="image/svg+xml" href="/assets/vardinal-emblem-white.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+
+IOS
+Use ios/AppIcon-1024.png as the source artwork for the app icon catalog. Do not pre-round
+the corners; the operating system applies the platform mask.
+
+BRAND RULES
+- Do not redraw, rotate, stretch, sharpen, outline, or simplify the master emblem.
+- Preserve its four pointed tips, concave folded surfaces, central fold, and subtle tonal shading.
+- Keep clear space around the mark; do not crowd it with text or interface controls.
+- Prefer Obsidian backgrounds and Porcelain/Silver mark treatments.
+- Use the standalone emblem for favicons and app icons; use the wordmark lockup for brand headers.

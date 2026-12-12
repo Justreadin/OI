@@ -1,0 +1,21 @@
+/* Applications: a portfolio ledger. Strong rows with hierarchy, not a spreadsheet. */
+.section-head+.tabs{margin-bottom:4px}
+#records .rows{border-top:0}
+.app-row{display:grid;grid-template-columns:minmax(0,1fr) 150px 360px;gap:20px;padding:20px 8px;margin:0 -8px;border-radius:var(--r-md);transition:background .15s}
+.app-row:hover{background:rgba(245,245,242,.04)}
+.app-row .row-main h4{font-size:var(--fs-md)}
+.app-meta{display:grid;gap:3px;font-size:var(--fs-sm)}
+.app-row .row-aside{justify-content:flex-end}
+.app-row .row-aside .btn{pointer-events:none}
+.app-row:not(:hover) .row-aside .btn.primary{background:transparent;border-color:var(--line-2);color:var(--text-2)}
+.app-row:hover .row-aside .btn.primary{background:var(--porcelain);color:var(--obsidian);border-color:var(--porcelain)}
+.badge .i{width:13px;height:13px}
+.badge:has(.i)::before{display:none}
+@media(max-width:860px){
+  .app-row{grid-template-columns:1fr;gap:10px;padding:18px 8px}
+  .app-meta{grid-auto-flow:column;justify-content:start;gap:14px;align-items:center}
+  .app-row .row-aside{width:100%;justify-content:space-between}
+}
+.app-row{min-width:0}
+.app-row .row-aside{flex-wrap:wrap}
+@media(max-width:860px){.app-row{grid-template-columns:minmax(0,1fr);margin:0}.app-row .row-aside{justify-content:flex-start}}

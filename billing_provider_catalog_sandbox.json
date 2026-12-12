@@ -1,0 +1,27 @@
+{
+  "paddle": {
+    "prices": {
+      "plus_annual": "pri_01m7z800r7rqgfgb4ea828dxad",
+      "plus_monthly": "pri_01m7z7z8wnc2vhzzaf0w0ab6jf",
+      "plus_quarterly": "pri_01m7z8007h5vcqb92hpanmjkm7",
+      "pro_annual": "pri_01m7z802ywg46pgakvvcpjgh1k",
+      "pro_monthly": "pri_01m7z801w4xgstke4qajmqq8kp",
+      "pro_quarterly": "pri_01m7z802d68kqmef73cj4bqqda"
+    },
+    "products": {
+      "plus": "pro_01m7z7z808cav6b92sscbn89q1",
+      "pro": "pro_01m7z801b0k2em0vqemsrawf1v"
+    }
+  },
+  "paystack": {
+    "plans": {
+      "plus_annual": "PLN_2e07ctc14vp08rl",
+      "plus_monthly": "PLN_mkhc4hzy2viub52",
+      "plus_quarterly": "PLN_1m3p7my35jesql2",
+      "pro_annual": "PLN_xrchnplpesos3fm",
+      "pro_monthly": "PLN_kc6pp5y3yekbqky",
+      "pro_quarterly": "PLN_2x8qtkbhpurdr39"
+    }
+  },
+  "pricing_version": "2026-11-launch-1"
+}

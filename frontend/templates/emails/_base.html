@@ -1,0 +1,10 @@
+{# Vardinal email layout. Jinja2. Inline styles only, for email-client compatibility. Variables: preheader, body (block), unsubscribe_url, manage_url, site_url #}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>{% block title %}Vardinal{% endblock %}</title></head>
+<body style="margin:0;background:#08080A;font-family:Inter,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#F5F5F2">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">{{ preheader }}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#08080A"><tr><td align="center" style="padding:32px 16px">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px">
+<tr><td style="padding:0 0 28px"><a href="{{ site_url }}" style="text-decoration:none;color:#F5F5F2;font-weight:600;font-size:13px;letter-spacing:.24em">VARDINAL</a></td></tr>
+<tr><td style="background:#F5F5F2;color:#151517;border-radius:12px;padding:32px 28px">{% block body %}{% endblock %}</td></tr>
+<tr><td style="padding:24px 4px 0;font-size:12px;line-height:1.7;color:#8D8D8A">You are receiving this because you turned on email alerts in Vardinal.<br><a href="{{ manage_url }}" style="color:#C9C9C7">Manage alerts</a> · <a href="{{ unsubscribe_url }}" style="color:#C9C9C7">Unsubscribe</a><br>Make every application defensible.</td></tr>
+</table></td></tr></table></body></html>
